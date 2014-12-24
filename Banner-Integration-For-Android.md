@@ -1,4 +1,4 @@
-## iOS バナー広告の実装
+## Android バナー広告の実装
 
 バナー広告は、アプリ画面の下部、上部に配置する広告です。  
 広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置可能です。
@@ -6,118 +6,135 @@
 ## 実装準備
 バナー広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
 ## クラスとプロトコル
-iOS バナー広告配信には、下記クラスを使用します。
+Android バナー広告配信には、下記クラスを使用します。
 - GNAdView 非同期でバナー広告を取得、表示用クラス
-- GNAdViewDelegate バナー広告サイクルイベント処理用プロトコル
+- GNAdEventListener バナー広告サイクルイベント処理用プロトコル
 
 ## バナー広告の取得と表示
 
 1. `GNAdView.h`ををインポートします。
-    ```objc
-    #import "GNAdView.h"
+    ```java
+    import jp.co.geniee.gnadsdk.banner.GNAdView;
+    import jp.co.geniee.gnadsdk.common.GNAdLogger;
+    import jp.co.geniee.gnadsdk.banner.GNAdSize;
+    import jp.co.geniee.gnadsdk.banner.GNTouchType;
     ```
 
-2. `GNAdViewDelegate`プロトコルを採用します。
-    ```objc
-    @interface MyViewController : UIViewController<GNAdViewDelegate>
-    {
-    }
+2. `GNAdView`の変数を宣言します。
+    ```java
+    GNAdView adView;
     ```
 
-3. `GNAdView`の変数を宣言します。
-    ```objc
-    GNAdView *_adView;
+3. `GNAdView` のインスタンスを初期化します。
+    ```java
+    adView = new GNAdView(
+            this,
+            GNAdSize.W320H50,
+            GNTouchType.TAP_AND_FLICK
+    );
+    adView.setAppId("YOUR_SSP_APP_ID");
     ```
-
-4. `GNAdView` のインスタンスを初期化します。
-    ```objc
-    _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
-                                   adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
-    ```
-initWithFrameパラメータは、広告の画面配置領域を設定します。  
-adSizeTypeパラメータは、広告のサイズタイプを設定します。  
+thisパラメータは、アプリのContextを設定します。  
+GNAdSize.W320H50パラメータは、広告のサイズタイプを設定します。  
+GNTouchType.TAP_AND_FLICKパラメータは、広告のタブタイプを設定します。  
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
-5. `GNAdView`のdelegateを設定します。  
-バナー広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNAdViewDelegate`プロトコルを採用したインスタンス変数を設定します。
-    ```objc
-    _adView.delegate = self;
+4. 広告を画面に追加します。
+    ```java
+    final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
+    layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     ```
 
-6. `GNAdView`のrootViewControllerを設定します。  
-    ```objc
-    _adView.rootViewController = self;
+5. アクティビティ表示際に、広告をロード、表示します。  
+startAdLoopを呼び出すと、GNAdViewは広告のロードを開始し、  
+自動的に広告のローテーション表示を開始します。
+    ```java
+    adView.startAdLoop();
     ```
 
-7. 広告を画面に追加します。
-    ```objc
-    [self.view addSubview:_adView];
+6. アクティビティ非表示際に、広告のローテーション表示を停止します。
+    ```java
+    adView.stopAdLoop();
     ```
 
-8. 広告をロード、表示します。
-    ```objc
-    [_adView startAdLoop];
+9. アクティビティ終了際に、`GNAdView` のリソースを開放します。
+    ```java
+    adView.clearAdView();
     ```
 
-9. `GNAdView` のインスタンスをリリースする際に、リフレッシュ停止とdelegateを`nil`に設定します。
-    ```objc
-    - (void)dealloc
-    {
-        [_adView stopAdLoop]; 
-        _adView.delegate = nil;
+- MyActivityの実装例：
+    ```java
+import jp.co.geniee.gnadsdk.common.GNAdLogger;
+import jp.co.geniee.gnadsdk.banner.GNAdView;
+import jp.co.geniee.gnadsdk.banner.GNAdSize;
+import jp.co.geniee.gnadsdk.banner.GNTouchType;
+
+public class GenieeSampleBanner extends Activity {
+    private GNAdView adView;
+    
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_geniee_sample_banner);
+        // Initializes a GNAdView
+        adView = new GNAdView(
+            this,
+            GNAdSize.W320H50,
+            GNTouchType.TAP_AND_FLICK
+        );
+        adView.setAppId("YOUR_SSP_APP_ID");
+        adView.setLogPriority(GNAdLogger.INFO);
+        //adView.setGeoLocationEnable(true);
+        // Add AdView to view layer.
+        final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
+        layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     }
-    ```
-
-- MyViewControllerの実装例：
-    ```objc
-    #import "GNAdView.h"
-
-    @interface MyViewController : UIViewController<GNAdViewDelegate>
-    {
-       GNAdView *_adView;
+    
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if(adView != null){
+            adView.startAdLoop();
+        }
     }
-    @end
-
-    @implementation MyViewController
-
-    - (void)viewDidLoad {
-        [super viewDidLoad];
-
-        _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
-                                       adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
-        _adView.delegate = self;
-        _adView.rootViewController = self;
-        [self.view addSubview:_adView];
-        [_adView startAdLoop];
+    
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if(adView != null){
+            adView.stopAdLoop();
+        }
     }
-
-    - (void)dealloc
-    {
-        [_adView stopAdLoop];
-        _adView.delegate = nil;
+    
+    @Override
+    protected void onDestroy() {
+        if (null != adView) {
+            adView.clearAdView();
+        }
+        super.onDestroy();
     }
+}
     ```
 
 ## 広告のサイズタイプの設定
 
 広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
-- アイコン型広告 : GNAdSizeTypeW57H57, GNAdSizeTypeW76H76
-- インライン型広告 : GNAdSizeTypeTall
+- アイコン型広告 : GNAdSize.W57H57, GNAdSize.W76H76
+- インライン型広告 : GNAdSize.W300H250
 
-    |  adSizeTypeの定義       |  定義の意味               |
+    |  GNAdSizeの定義       |  定義の意味               |
     |------------------------|--------------------------|
-    GNAdSizeTypeSmall | 320x50
-    GNAdSizeTypeTall | 300x250
-    GNAdSizeTypeW468H60 | 468x60
-    GNAdSizeTypeW120H600 | 120x600
-    GNAdSizeTypeW160H600 | 160x600
-    GNAdSizeTypeW320H100 | 320x100
-    GNAdSizeTypeW57H57 | 57x57
-    GNAdSizeTypeW76H76 | 76x76
+    GNAdSize.W320H50 | 320x50
+    GNAdSize.W300H250 | 300x250
+    GNAdSize.W468H60 | 468x60
+    GNAdSize.W120H600 | 120x600
+    GNAdSize.W160H600 | 160x600
+    GNAdSize.W320H100 | 320x100
+    GNAdSize.W57H57 | 57x57
+    GNAdSize.W76H76 | 76x76
 
 ## バナーローテーション(リフレッシュ)
 
@@ -127,54 +144,51 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 - 管理画面より、「Enable banner rotation」を無効に設定します。
 - `stopAdLoop`関数を呼び出します。
 
-    ```objc
-    - (void)dealloc
-    {
-        [_adView stopAdLoop];
+    ```java
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if(adView != null){
+            adView.stopAdLoop();
+        }
     }
     ```
 
-## `GNAdViewDelegate`プロトコル
+## `GNAdEventListener` Listener
 
-- `GNAdViewDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+- `GNAdEventListener`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
 
-    ```objc
-    @protocol GNAdViewDelegate <NSObject>
+    ```java
+public interface GNAdEventListener {
 
-    @optional
-
-    /// 広告データの読み込みが完了した時に送られます。
-    - (void)adViewDidReceiveAd:(GNAdView *)adView;
-
-    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
-    - (void)adView:(GNAdView *)adView didFailReceiveAdWithError:(NSError *)error;
-
-    /// 広告のタッチにより端末のブラウザが起動する直前に送られます。
-    - (void)adViewWillShowInDefaultBrowser:(GNAdView *)adView;
-
-    /// 広告がタップされ、アプリ内ブラウザが起動する直前に送られます。
-    - (void)adViewWillShowInInternalBrowser:(GNAdView *)adView;
-
-    /// アプリ内ブラウザでの操作により端末のブラウザが起動する直前に送られます。
-    - (void)adViewWillShiftToDefaultBrowser:(GNAdView *)adView;
-
-    /// アプリ内ブラウザが閉じられる直前に送られます。
-    - (void)adViewWillTerminateInternalBrowser:(GNAdView *)adView;
-
-    @end
+    /**
+     * Call when GNAdView loaded ad data and first banner is shown.
+     * @param adView
+     */
+    void onReceiveAd(GNAdView adView);
+    
+    /**
+     * Call when GNAdView failed to load the ads.
+     * @param adView
+     */
+    void onFaildToReceiveAd(GNAdView adView);
+    
+    /**
+     * Call when built-in browser is starting.
+     * @param adView
+     */
+    void onStartExternalBrowser(GNAdView adView);
+    
+    /**
+     * Call when in-app browser is starting.
+     * @param adView
+     */
+    void onStartInternalBrowser(GNAdView adView);
+    
+    /**
+     * Called when in-app browser is terminating.
+     * @param adView
+     */
+    void onTerminateInternalBrowser(GNAdView adView);
+}
     ```
-
-## 審査完了前の稼働確認について
-
-審査完了前に広告の掲載イメージを確認する場合、App ID に `` を設定します。
-
-## SwiftからiOS SDK の利用について
-
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
-
-    ```objc
-    #import "GNAdView.h"
-    ````
