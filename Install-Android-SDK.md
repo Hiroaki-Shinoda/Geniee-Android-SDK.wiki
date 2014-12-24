@@ -5,7 +5,8 @@
 インストール手順:
 
 1. Geniee SDK のダウンロード
-2. マニフェストファイル（AndroidManifest.xml）の記述
+2. jarライブラリの配置
+3. マニフェストファイルの記述
 
 ## Geniee SDK のダウンロード
 
@@ -13,7 +14,7 @@
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-## マニフェストファイル（AndroidManifest.xml）の記述
+## jarライブラリの配置
 
 1. Geniee Android SDK を解凍します。
 
@@ -22,7 +23,11 @@
     - `GNAdSDK-<version_number>.jar`
     - `google-play-services.jar`
   - プロジェクトの values フォルダに `version.xml` を追加します。
+  - 追加したjar ライブラリが「Build Path」に入っているかを確認します。
 ![image](images/add-sdk.png)
+![image](images/build-path.png)
+
+## マニフェストファイル（AndroidManifest.xml）の記述
 
 3. 必要なフレームワークを追加します。  
 必要なフレームワークが、アプリケーションプロジェクトに追加されていることを確認します。フレームワークを追加するには、プロジェクト設定を開き、［Build Phases］を選択し、［Link Binary With Libraries］を展開して、次のフレームワークを追加します。
