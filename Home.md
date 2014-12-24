@@ -1,4 +1,4 @@
-## Geniee iOS SDK
+## Geniee Android SDK
 
 ### スタートガイド
   - [[App IDの取得|Get-AppID]]
