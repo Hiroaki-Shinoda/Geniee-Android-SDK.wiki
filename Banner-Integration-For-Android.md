@@ -30,6 +30,9 @@ Android バナー広告配信には、下記クラスを使用します。
 
 3. `GNAdView` のインスタンスを初期化します。
     ```java
+    public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
+    ```
+    ```java
     adView = new GNAdView(
             this,
             GNAdSize.W320H50,
@@ -37,9 +40,9 @@ Android バナー広告配信には、下記クラスを使用します。
     );
     adView.setAppId("YOUR_SSP_APP_ID");
     ```
-thisパラメータは、アプリのContextを設定します。  
-GNAdSize.W320H50パラメータは、広告のサイズタイプを設定します。  
-GNTouchType.TAP_AND_FLICKパラメータは、広告のタブタイプを設定します。  
+contextパラメータは、アプリのContextを設定します。  
+adSizeパラメータは、広告のサイズタイプを設定します。  
+touchTypeパラメータは、広告のタブタイプを設定します。  
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 4. 広告を画面に追加します。
@@ -86,7 +89,7 @@ public class GenieeSampleBanner extends Activity {
             GNTouchType.TAP_AND_FLICK
         );
         adView.setAppId("YOUR_SSP_APP_ID");
-        adView.setLogPriority(GNAdLogger.INFO);
+        //adView.setLogPriority(GNAdLogger.INFO);
         //adView.setGeoLocationEnable(true);
         // Add AdView to view layer.
         final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
