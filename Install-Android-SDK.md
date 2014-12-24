@@ -18,7 +18,10 @@
 1. Geniee Android SDK を解凍します。
 
 2. プロジェクトにファイルを追加します。  
-Xcodeのプロジェクトエクスプローラーのプロジェクトアイコンを右クリックし、［Add Files to.. ］より、`GenieeAdsSDK` フォルダを追加します。  
+プロジェクトの libs フォルダに SDK ライブラリを追加します。
+- `GNAdSDK-<version_number>.jar`
+- `google-play-services.jar`
+プロジェクトの values フォルダに `version.xml` を追加します。
 ![image](images/add-sdk.png)
 
 3. 必要なフレームワークを追加します。  
