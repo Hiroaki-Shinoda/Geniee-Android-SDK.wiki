@@ -17,12 +17,11 @@
 
 1. Geniee Android SDK を解凍します。
 
-2. プロジェクトにファイルを追加します。  
-プロジェクトの libs フォルダに jar ライブラリを追加します。
+2. プロジェクトにファイルを追加します。
+- プロジェクトの libs フォルダに jar ライブラリを追加します。
   - `GNAdSDK-<version_number>.jar`
-  - `google-play-services.jar`  
-
-プロジェクトの values フォルダに `version.xml` を追加します。  
+  - `google-play-services.jar`
+- プロジェクトの values フォルダに `version.xml` を追加します。
 ![image](images/add-sdk.png)
 
 3. 必要なフレームワークを追加します。  
