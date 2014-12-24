@@ -157,9 +157,9 @@ public class GenieeSampleBanner extends Activity {
     }
     ```
 
-## `GNAdEventListener` Listener
+## `GNAdEventListener` インターフェース
 
-- `GNAdEventListener`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+- `GNAdEventListener`のインターフェース関数実装し、広告処理サイクルイベントを受け取ります。
 
     ```java
 public interface GNAdEventListener {
