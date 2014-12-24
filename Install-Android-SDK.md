@@ -5,17 +5,17 @@
 インストール手順:
 
 1. Geniee SDK のダウンロード
-2. Xcode プロジェクトの追加
+2. マニフェストファイル（AndroidManifest.xml）の記述
 
 ## Geniee SDK のダウンロード
 
 以下の URL から Geniee iOS SDK をダウンロードします。
 
-- **[Geniee-iOS-SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
+- **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-## Xcode プロジェクトの追加
+## マニフェストファイル（AndroidManifest.xml）の記述
 
-1. Geniee iOS SDK を解凍します。
+1. Geniee Android SDK を解凍します。
 
 2. プロジェクトにファイルを追加します。  
 Xcodeのプロジェクトエクスプローラーのプロジェクトアイコンを右クリックし、［Add Files to.. ］より、`GenieeAdsSDK` フォルダを追加します。  
