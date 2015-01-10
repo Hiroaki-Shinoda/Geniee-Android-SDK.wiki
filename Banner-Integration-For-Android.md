@@ -125,16 +125,13 @@ public class GenieeSampleBanner extends Activity {
 ## 広告のサイズタイプの設定
 
 広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
-- アイコン型広告 : GNAdSize.W57H57, GNAdSize.W76H76
-- インライン型広告 : GNAdSize.W300H250
+- バナー型広告 : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
+- アイコン型広告 : GNAdSize.W57H57、GNAdSize.W76H76
 
     |  GNAdSizeの定義       |  定義の意味               |
     |------------------------|--------------------------|
     GNAdSize.W320H50 | 320x50
     GNAdSize.W300H250 | 300x250
-    GNAdSize.W468H60 | 468x60
-    GNAdSize.W120H600 | 120x600
-    GNAdSize.W160H600 | 160x600
     GNAdSize.W320H100 | 320x100
     GNAdSize.W57H57 | 57x57
     GNAdSize.W76H76 | 76x76

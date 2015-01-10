@@ -90,6 +90,11 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     @end
     ```
 
+## インタースティシャル広告のサイズ
+
+300x250 の広告サイズを対応しています。
+
+
 ## インタースティシャル広告のロード
 
 インタースティシャル広告表示用タグを Ad サーバから取得します。
@@ -145,10 +150,6 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     @end
     ```
 
-## 審査完了前の稼働確認について
-
-審査完了前に広告の掲載イメージを確認する場合、App ID に `` を設定します。
-
 ## SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
@@ -159,3 +160,6 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     ```objc
     #import "GNInterstitial.h"
     ````
+- ファイル名をプロジェクトの「Build Settings」に設定します。  
+設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+![image](images/swift-bridging.png)

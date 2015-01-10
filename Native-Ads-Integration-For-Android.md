@@ -123,11 +123,11 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     title | feed広告のタイトル
     description | 広告説明
     cta | call to actionの文言
-    icon_aspectRatio | icon画像のXXX
+    icon_aspectRatio | icon画像の横縦比
     icon_url | icon画像のURL
     icon_height | icon画像の高さ
     icon_width | icon画像の幅
-    screenshots_aspectRatio | screenshot画像のXXX
+    screenshots_aspectRatio | screenshot画像の横縦比
     screenshots_url | screenshot画像のURL
     screenshots_height | screenshot画像の高さ
     screenshots_width | screenshot画像の幅
@@ -170,7 +170,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
                     if (error) return;
                     cell.icon.image = image;
                 }];
-                [nativeAd trackingImpression];
+                [nativeAd trackingImpressionWithView:cell];
             }
         }　else {
             // GNNativeAd以外セルの表示処理
@@ -186,7 +186,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 - 新しい広告表示には、ネイティブ広告を再取得必要です。
 
     ```objc
-    [nativeAd trackingImpression];
+    [nativeAd trackingImpressionWithView:cell];
     ```
 
 ## ネイティブ広告のクリックトラッキング
@@ -233,10 +233,6 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
-## 審査完了前の稼働確認について
-
-審査完了前に広告の掲載イメージを確認する場合、App ID に `` を設定します。
-
 ## SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
@@ -248,3 +244,6 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
     ````
+- ファイル名をプロジェクトの「Build Settings」に設定します。  
+設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+![image](images/swift-bridging.png)
