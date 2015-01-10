@@ -10,7 +10,7 @@
 
 ## Geniee SDK のダウンロード
 
-以下の URL から Geniee iOS SDK をダウンロードします。
+以下の URL から Geniee Android SDK をダウンロードします。
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
@@ -22,41 +22,53 @@
   - プロジェクトの libs フォルダに jar ライブラリを追加します。
     - `GNAdSDK-<version_number>.jar`
     - `google-play-services.jar`
-  - プロジェクトの values フォルダに `version.xml` を追加します。
+  - プロジェクトの values フォルダに google-play-services の `version.xml` を追加します。
   - 追加したjar ライブラリが「Build Path」に入っているかを確認します。
 ![image](images/add-sdk.png)
 ![image](images/build-path.png)
 
 ## マニフェストファイル（AndroidManifest.xml）の記述
 
-3. 必要なフレームワークを追加します。  
-必要なフレームワークが、アプリケーションプロジェクトに追加されていることを確認します。フレームワークを追加するには、プロジェクト設定を開き、［Build Phases］を選択し、［Link Binary With Libraries］を展開して、次のフレームワークを追加します。
-    - `UIkit.framework`
-    - `AdSupport.framework`
-    - `CoreGraphics.framework`
-    - `CoreLocation.framework`
-    - `CoreTelephony.framework`
-    - `libxml2.dylib`
-    - `SystemConfiguration.framework`
-    - `AVFoundation.framework`
-    - `AudioToolbox.framework`
-    - `CoreFoundation.framework`
-    - `CoreMedia.framework`
-    - `QuartzCore.framework`
-    - `MessageUI.framework`
-    - `Foundation.framework`
+1. SDKが使用するアクティビティの情報を記述します。  
+    ```java
+    <activity android:name="jp.co.geniee.gnadsdk.banner.GNAdWebActivity"
+	android:label="@string/app_name" android:screenOrientation="portrait"/>
+	
+	<activity android:name="jp.co.geniee.gnadsdk.interstitial.GNInterstitialActivity" 
+    android:theme="@android:style/Theme.Translucent" 
+    android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" 
+    android:screenOrientation="behind"/>
+ 
+    <activity android:name="jp.co.geniee.gnadsdk.video.GNVideoViewActivity" 
+    android:theme="@android:style/Theme.Translucent" 
+    android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" 
+    android:screenOrientation="unspecified"/>
+	```
 
-4. ネット接続確認ライブラリReachabilityを追加します。
-    1. Reachabilityが既にプロジェクト、他ライブラリに含まれている場合、追加必要ない。追加するとコンパイル競合が発生します。
-    2. Reachability未利用した場合は、libs下のReachabilityの「`Reachability.h`」と「`Reachability.m`」をプロジェクトに追加します。
+2. SDKが使用する Google Play Services SDK 情報を記述します。
+マニフェストファイル（AndroidManifest.xml）の<application>に記述します。
+    2.1 Eclipse with ADT環境の記述例：
+    ```java
+    <meta-data android:name="com.google.android.gms.version"
+	android:value="@integer/google_play_services_version"/>
 
-5. XML解析ライブラリKissXMLをプロジェクトに追加します。
-    1. KissXMLが既にプロジェクト、他ライブラリに含まれている場合、追加必要ない。追加するとコンパイル競合が発生します。
-    2. libs下のKissXMLの.hと.mファイルをプロジェクトにインポートします。
-    3. libxml2.dylibフレームワークをプロジェクトに追加します。
-    4. プロジェクトの「Build Settings」の「Other Linker Flags」に「-lxml2」を追加します。
-    5. プロジェクトの「Build Settings」の「Header Search Paths」に「${SDKROOT}/usr/include/libxml2」を追加します。
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+	```
 
-6. SDKはARC（Automatic Reference Countint）を使用しています。
-    1. ARCを使用しないプロジェクトにSDKを追加する場合は、ARCを有効にするためのオプションを適切に設定します。
-    2. 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に"-fobjc-arc"を追加します。
+3. SDKが使用するインターネットのパーミッションを記述します。
+    ```java
+    <uses-permission android:name="android.permission.INTERNET"/>
+	```
+
+4. SDKが使用するネットワーク接続状態確認のパーミッションを記述します。
+    ```java
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+	```
+
+5. SDKが使用する位置情報取得パーミッションを記述します。（オプション）
+「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
+位置情報利用しない場合については記述不要です。
+    ```java
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+	```
