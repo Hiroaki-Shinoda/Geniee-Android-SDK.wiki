@@ -28,7 +28,7 @@
 ![image](images/build-path.png)
 
 ## マニフェストファイルの記述
-マニフェストファイルAndroidManifest.xmlに必要情報を記述します。
+マニフェストファイル AndroidManifest.xml に必要情報を記述します。
 
 1. SDKが使用するアクティビティの情報を記述します。  
     ```java
@@ -47,7 +47,7 @@
 	```
 
 2. SDKが使用する Google Play Services SDK 情報を記述します。
-    - マニフェストファイル（AndroidManifest.xml）の`<application>`に記述します。
+    - マニフェストファイルの`<application>`に記述します。
     ```java
     <meta-data android:name="com.google.android.gms.version"
 	android:value="@integer/google_play_services_version"/>
