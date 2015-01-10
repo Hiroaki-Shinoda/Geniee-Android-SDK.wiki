@@ -27,7 +27,8 @@
 ![image](images/add-sdk.png)
 ![image](images/build-path.png)
 
-## マニフェストファイル（AndroidManifest.xml）の記述
+## マニフェストファイルの記述
+マニフェストファイルAndroidManifest.xmlに必要情報を記述します。
 
 1. SDKが使用するアクティビティの情報を記述します。  
     ```java
@@ -46,8 +47,7 @@
 	```
 
 2. SDKが使用する Google Play Services SDK 情報を記述します。
-マニフェストファイル（AndroidManifest.xml）の<application>に記述します。
-    2.1 Eclipse with ADT環境の記述例：
+    - マニフェストファイル（AndroidManifest.xml）の`<application>`に記述します。
     ```java
     <meta-data android:name="com.google.android.gms.version"
 	android:value="@integer/google_play_services_version"/>
@@ -66,8 +66,8 @@
 	```
 
 5. SDKが使用する位置情報取得パーミッションを記述します。（オプション）
-「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
-位置情報利用しない場合については記述不要です。
+    - 「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
+    - 位置情報利用しない場合については記述不要です。
     ```java
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
