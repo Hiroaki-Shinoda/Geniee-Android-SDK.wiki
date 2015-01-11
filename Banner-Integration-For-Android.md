@@ -29,9 +29,11 @@ Android バナー広告配信には、下記クラスを使用します。
     ```
 
 3. `GNAdView` のインスタンスを初期化します。
+    - 初期化 API
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
+    - 初期化使用例
     ```java
     adView = new GNAdView(
             this,
