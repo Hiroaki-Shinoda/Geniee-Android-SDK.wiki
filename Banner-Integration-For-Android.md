@@ -70,34 +70,35 @@ startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、
     adView.clearAdView();
     ```
 
-- MyActivityの実装例：
+- GNAdSampleBanner の実装例：
     ```java
 import jp.co.geniee.gnadsdk.common.GNAdLogger;
 import jp.co.geniee.gnadsdk.banner.GNAdView;
 import jp.co.geniee.gnadsdk.banner.GNAdSize;
 import jp.co.geniee.gnadsdk.banner.GNTouchType;
 
-public class GenieeSampleBanner extends Activity {
+public class GNAdSampleBanner extends ActionBarActivity {
     private GNAdView adView;
-    
+
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_geniee_sample_banner);
+        setContentView(R.layout.activity_gnad_sample_banner);
+
         // Initializes a GNAdView
         adView = new GNAdView(
-            this,
-            GNAdSize.W320H50,
-            GNTouchType.TAP_AND_FLICK
+                this,
+                GNAdSize.W320H50,
+                GNTouchType.TAP_AND_FLICK
         );
         adView.setAppId("YOUR_SSP_APP_ID");
         //adView.setLogPriority(GNAdLogger.INFO);
         //adView.setGeoLocationEnable(true);
-        // Add AdView to view layer.
-        final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
+        // Add AdView to view layer
+        final LinearLayout layout = (LinearLayout)findViewById(R.id.AdviewLayout);
         layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     }
-    
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -105,7 +106,7 @@ public class GenieeSampleBanner extends Activity {
             adView.startAdLoop();
         }
     }
-    
+
     @Override
     protected void onPause() {
         super.onPause();
@@ -113,7 +114,7 @@ public class GenieeSampleBanner extends Activity {
             adView.stopAdLoop();
         }
     }
-    
+
     @Override
     protected void onDestroy() {
         if (null != adView) {
