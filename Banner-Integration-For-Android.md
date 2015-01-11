@@ -53,19 +53,19 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     ```
 
-5. アクティビティ表示際に、広告をロード、表示します。  
+5. アクティビティ画面を表示時に、広告をロード、表示します。  
     ```java
     adView.startAdLoop();
     ```
 startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、  
 自動的に広告のローテーション表示を開始します。
 
-6. アクティビティ非表示際に、広告のローテーション表示を停止します。
+6. アクティビティ画面を非表示時に、広告のローテーション表示を停止します。
     ```java
     adView.stopAdLoop();
     ```
 
-9. アクティビティ終了際に、`GNAdView` のリソースを開放します。
+9. アクティビティ画面を終了時に、`GNAdView` のリソースを開放します。
     ```java
     adView.clearAdView();
     ```
