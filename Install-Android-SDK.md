@@ -24,7 +24,7 @@
     - `google-play-services.jar`
   - values フォルダに google-play-services の `version.xml` をコピーします。
   - 追加したjarファイルを右クリックして'Add as Library'選択します。
-  - `build.gradle`の'dependencies'に追加されていることを確認します。
+  - `app/build.gradle`の'dependencies'に追加されていることを確認します。
   - 'Project Structure'の'Dependencies'に追加されていることを確認します。
 ![image](images/add-sdk.png)
 ![image](images/add-as-lib.png)
