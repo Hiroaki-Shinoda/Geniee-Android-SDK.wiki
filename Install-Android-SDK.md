@@ -67,8 +67,6 @@
     ```java
     <meta-data android:name="com.google.android.gms.version"
 	android:value="@integer/google_play_services_version"/>
-
-    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 	```
 
 3. SDKが使用するインターネットのパーミッションを記述します。
@@ -81,7 +79,12 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 	```
 
-5. SDKが使用する位置情報取得パーミッションを記述します。（オプション）
+5. SDKが使用する Google Play Services SDK のパーミッションを記述します。
+    ```java
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+	```
+
+6. SDKが使用する位置情報取得パーミッションを記述します。（オプション）
     - 「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
     - 位置情報利用しない場合については記述不要です。
     ```java
