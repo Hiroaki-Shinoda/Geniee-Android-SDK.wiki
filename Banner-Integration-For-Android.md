@@ -33,7 +33,7 @@ Android バナー広告配信には、下記クラスを使用します。
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
-    - 初期化使用例
+    - 初期化の使用例
     ```java
     adView = new GNAdView(
             this,
@@ -54,11 +54,11 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     ```
 
 5. アクティビティ表示際に、広告をロード、表示します。  
-startAdLoopを呼び出すと、GNAdViewは広告のロードを開始し、  
-自動的に広告のローテーション表示を開始します。
     ```java
     adView.startAdLoop();
     ```
+startAdLoopを呼び出すと、GNAdViewは広告のロードを開始し、  
+自動的に広告のローテーション表示を開始します。
 
 6. アクティビティ非表示際に、広告のローテーション表示を停止します。
     ```java
