@@ -14,3 +14,7 @@
 2. マニフェストファイル AndroidManifest.xml に位置情報取得パーミッション権限を設定します。
     - android.permission.ACCESS_COARSE_LOCATION
     - android.permission.ACCESS_FINE_LOCATION
+    ```java
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    ```
