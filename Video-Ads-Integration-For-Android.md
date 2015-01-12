@@ -49,8 +49,8 @@ Android 動画広告配信には、下記クラスを使用します。
     - YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します。
 
 5. `GNAdVideoListener`インタフェースの実装クラスを設定します。
-動画広告処理サイクルイベントのは、インタフェースの実装クラス経由で通知されます。  
-`GNAdVideoListener`インタフェースの実装した変数を設定します。
+  動画広告処理サイクルイベントのは、インタフェースの実装クラス経由で通知されます。  
+  `GNAdVideoListener`インタフェースの実装した変数を設定します。
     ```java
     videoAd.setListener(this);
     ```
