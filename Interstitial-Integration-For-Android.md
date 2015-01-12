@@ -5,89 +5,93 @@
 ## 実装準備
 インタースティシャル広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
 ## クラスとプロトコル
-iOS インタースティシャル広告配信には、下記クラスを使用します。
+Android インタースティシャル広告配信には、下記クラスを使用します。
 - GNInterstitial 非同期でインタースティシャル広告を取得、表示用クラス
-- GNInterstitialDelegate インタースティシャルサイクルイベント処理用プロトコル
+- GNInterstitialListener インタースティシャル広告ロードイベント処理用インタフェース
+- GNInterstitialDialogListener インタースティシャル広告クリックイベント処理用インタフェース
 
 ## インタースティシャル広告の初期化
 
-1. `GNInterstitial.h`ををインポートします。
-    ```objc
-    #import "GNInterstitial.h"
+1. `GNInterstitial`ををインポートします。
+    ```java
+    import jp.co.geniee.gnadsdk.common.GNAdLogger;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
     ```
 
-2. `GNInterstitialDelegate`プロトコルを採用します。
-    ```objc
-    @interface MyViewController : UIViewController<GNInterstitialDelegate>
+2. `GNInterstitialListener`、`GNInterstitialDialogListener`インタフェースを実装します。
+    ```java
+    public class GenieeSampleBanner extends Activity implements GNInterstitialListener, GNInterstitialDialogListener
     {
     }
     ```
 
 3. `GNInterstitial`の変数を宣言します。
-    ```objc
-    GNInterstitial *_interstitial;
+    ```java
+    GNInterstitial interstitial = null;
     ```
 
 4. `GNInterstitial` のインスタンスを初期化します。
-    ```objc
-    _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
+    - 初期化 API
+    ```java
+    public GNInterstitial(Context context, int appid)
     ```
+    - 初期化 API の使用例
+    ```java
+    interstitial = new GNInterstitial(this, YOUR_SSP_APP_ID);
+    ```
+contextパラメータは、アプリのContextを設定します。  
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
-5. `GNInterstitial`のdelegateを設定します。  
-インタースティシャル広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNInterstitialDelegate`プロトコルを採用したインスタンス変数を設定します。
-    ```objc
-    _interstitial.delegate = self;
+5. `GNInterstitialListener`インタフェースの実装クラスを参照します。  
+インタースティシャルロードイベントのは、インタフェースの実装クラス経由で通知されます。  
+`GNInterstitialListener`インタフェースの実装したインスタンス変数を設定します。
+    ```java
+    interstitial.setListener(this);
     ```
 
-6. `GNInterstitial`のrootViewControllerを設定します。
-    ```objc
-    _interstitial.rootViewController = self;
+6. `GNInterstitialDialogListener`インタフェースの実装クラスを参照します。  
+インタースティシャル画面イベントのは、インタフェースの実装クラス経由で通知されます。  
+`GNInterstitialDialogListener`インタフェースの実装したインスタンス変数を設定します。
+    ```java
+    interstitial.setDialoglistener(this);
     ```
 
-7. `GNInterstitial` のインスタンスをリリースする際に、delegateを`nil`に設定します。
-    ```objc
-    - (void)dealloc
-    {
-        _interstitial.delegate = nil;
-    }
+7. デフォルトHTML画面を設定します。(Optional)
+インターネットに接続できない場合は、設定したデフォルトHTML画面を表示します。
+    ```java
+    String strHtml = "<html>...Your_Default_Html_Content...</html>";
+    interstitial.setDefaultHtml(strHtml);
     ```
 
 - MyViewControllerの実装例：
-    ```objc
-    // MyViewController.h
+    ```java
+import jp.co.geniee.gnadsdk.common.GNAdLogger;
+import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
+import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
+import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
 
-    #import "GNInterstitial.h"
+public class GenieeSampleInterstitial extends Activity implements GNInterstitialListener, GNInterstitialDialogListener
+{
+    private GNInterstitial interstitial = null;
+    
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_geniee_sample_banner);
 
-    @interface MyViewController : UIViewController<GNInterstitialDelegate>
-    {
-       GNInterstitial *_interstitial;
+        // Initializes a GNInterstitial
+        interstitial = new GNInterstitial(this, YOUR_SSP_APP_ID);
+        interstitial.setListener(this);
+        interstitial.setDialoglistener(this);
+        //interstitial.setGeoLocationEnable(true);
+        //interstitial.setLogPriority(GNAdLogger.INFO);
     }
-    @end
-    ```
-
-    ```objc
-    //  MyViewController.m
-
-    @implementation MyViewController
-
-    - (void)viewDidLoad {
-        [super viewDidLoad];
-
-        _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
-        _interstitial.delegate = self;
-        _interstitial.rootViewController = self;
-    }
-
-    - (void)dealloc
-    {
-        _interstitial.delegate = nil;
-    }
-    @end
+}
     ```
 
 ## インタースティシャル広告のサイズ
@@ -98,68 +102,68 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 ## インタースティシャル広告のロード
 
 インタースティシャル広告表示用タグを Ad サーバから取得します。
-- 取得成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
-- 取得失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
-
-    ```objc
-    [_interstitial load];
+- 取得成功場合、GNInterstitialListener`onReceiveSetting()`コールバック関数で通知されます。
+- 取得失敗場合、GNInterstitialListener`onFailedToReceiveSetting()`コールバック関数で通知されます。
+    - ロード API
+    ```java
+    public void load(Activity activity)
     ```
+    - ロード API の使用例
+    ```java
+    interstitial.load(this);
+    ```
+
+    - パラメータ`this`：カレント画面のActivityの変数
 
 ## インタースティシャル広告の表示
 
-取得した広告タグをUIViewController画面で表示します。
+取得した広告タグをIntent画面で表示します。
 - 広告タグ取得が成功した場合、インタースティシャル広告を表示します。
 - 広告タグ取得が失敗した場合、インタースティシャル広告を表示しません。
-
-    ```objc
-    BOOL is_show = [_interstitial show:self];
+    - 表示 API
+    ```java
+    public boolean show(Activity activity)
+    ```
+    - 表示 API の使用例
+    ```java
+    boolean is_show = interstitial.show(this);
     ```
 
-    - パラメータ`self`：カレント画面のViewControllerの変数
+    - パラメータ`this`：カレント画面のActivityの変数
     - 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
 
 ## インタースティシャル広告の更新
 
 新しいインタースティシャル広告の表示には、広告を再度ロードしてから表示する必要があります。
 
-## GNInterstitialDelegateプロトコル
+## GNInterstitialListener インターフェース
 
-- `GNInterstitialDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+- `GNInterstitialListener`のコールバック関数実装し、広告ロードイベントを受け取ります。
 
-    ```objc
-    @protocol GNInterstitialDelegate <NSObject>
-
-    @required
-
-    /// 広告データの読み込みが完了した時に送られます。
-    - (void)onReceiveSetting;
-
-    @optional
-
-    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
-    - (void)onFailedToReceiveSetting;
-
-    /// インタースティシャル広告画面が閉じられる直後に送られます。
-    - (void)onClose;
-
-    /// 管理画面より、広告画面に設置したボタンがタップされ、
-    /// インタースティシャル広告画面が閉じられる直後に送られます。
-    /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
-    - (void)onButtonClick:(NSUInteger)nButtonIndex;
-
-    @end
+    ```java
+    public static abstract interface GNInterstitialListener
+    {
+        // 広告データの読み込みが完了した時に送られます。
+        public abstract void onReceiveSetting();
+        
+        // ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+        public abstract void onFailedToReceiveSetting();
+    }
     ```
 
-## SwiftからiOS SDK の利用について
+## GNInterstitialDialogListener インターフェース
 
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+- `GNInterstitialDialogListener`のコールバック関数実装し、広告クリックイベントを受け取ります。
 
-    ```objc
-    #import "GNInterstitial.h"
-    ````
-- ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
-![image](images/swift-bridging.png)
+    ```java
+    public static abstract interface GNInterstitialDialogListener
+    {
+        // インタースティシャル広告画面が閉じられる直後に送られます。
+        public abstract void onClose();
+        
+        // 管理画面より、広告画面に設置したボタンがタップされ、
+        // インタースティシャル広告画面が閉じられる直後に送られます。
+        // タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
+        public abstract void onButtonClick(int nButtonIndex);
+    }
+    ```
