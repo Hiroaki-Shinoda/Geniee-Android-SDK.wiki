@@ -44,24 +44,24 @@ Android インタースティシャル広告配信には、下記クラスを使
     ```java
     interstitial = new GNInterstitial(this, YOUR_SSP_APP_ID);
     ```
-contextパラメータは、アプリのContextを設定します。  
+thisパラメータは、アプリのContextを設定します。  
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
-5. `GNInterstitialListener`インタフェースの実装クラスを参照します。  
-インタースティシャルロードイベントのは、インタフェースの実装クラス経由で通知されます。  
-`GNInterstitialListener`インタフェースの実装したインスタンス変数を設定します。
+5. `GNInterstitialListener`インタフェースの実装クラスを設定します。  
+インタースティシャル広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
+`GNInterstitialListener`インタフェースの実装した変数を設定します。
     ```java
     interstitial.setListener(this);
     ```
 
-6. `GNInterstitialDialogListener`インタフェースの実装クラスを参照します。  
-インタースティシャル画面イベントのは、インタフェースの実装クラス経由で通知されます。  
-`GNInterstitialDialogListener`インタフェースの実装したインスタンス変数を設定します。
+6. `GNInterstitialDialogListener`インタフェースの実装クラスを設定します。  
+インタースティシャル広告クリックイベントのは、インタフェースの実装クラス経由で通知されます。  
+`GNInterstitialDialogListener`インタフェースの実装した変数を設定します。
     ```java
     interstitial.setDialoglistener(this);
     ```
 
-7. デフォルトHTML画面を設定します。(Optional)
+7. デフォルトHTML画面を設定します。(Optional)  
 インターネットに接続できない場合は、設定したデフォルトHTML画面を表示します。
     ```java
     String strHtml = "<html>...Your_Default_Html_Content...</html>";
