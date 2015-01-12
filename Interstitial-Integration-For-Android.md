@@ -75,14 +75,14 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
 
-public class GNAdSampleInterstitial extends Activity implements GNInterstitialListener, GNInterstitialDialogListener
+public class GNAdSampleInterstitial extends ActionBarActivity implements GNInterstitialListener, GNInterstitialDialogListener
 {
     private GNInterstitial interstitial = null;
     
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_geniee_sample_banner);
+        setContentView(R.layout.activity_gnad_sample_interstitial);
 
         // Initializes a GNInterstitial
         interstitial = new GNInterstitial(this, YOUR_SSP_APP_ID);
