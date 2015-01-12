@@ -19,7 +19,7 @@
 1. Geniee Android SDK を解凍します。
 
 2. プロジェクトにファイルを追加します。
-  - libs フォルダに jar ライブラリをコピーします。
+  - libs フォルダに GenieeAdsSDK/jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
     - `google-play-services.jar`
   - values フォルダに google-play-services の `version.xml` をコピーします。
