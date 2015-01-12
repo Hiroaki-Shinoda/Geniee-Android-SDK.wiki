@@ -46,16 +46,12 @@
     ```java
     <activity android:name="jp.co.geniee.gnadsdk.banner.GNAdWebActivity"
 	android:label="@string/app_name" android:screenOrientation="portrait"/>
-	```
-	- インタースティシャル広告を使用している場合
-	```java
+
 	<activity android:name="jp.co.geniee.gnadsdk.interstitial.GNInterstitialActivity" 
     android:theme="@android:style/Theme.Translucent" 
     android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" 
     android:screenOrientation="behind"/>
-	```
-	- 動画広告を使用している場合
-	```java
+
     <activity android:name="jp.co.geniee.gnadsdk.video.GNVideoViewActivity" 
     android:theme="@android:style/Theme.Translucent" 
     android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" 
