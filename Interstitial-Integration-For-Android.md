@@ -7,7 +7,7 @@
 Geniee SDK をプロジェクトにインストール必要です。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとプロトコル
+## クラスとインタフェース
 Android インタースティシャル広告配信には、下記クラスを使用します。
 - GNInterstitial 非同期でインタースティシャル広告を取得、表示用クラス
 - GNInterstitialListener インタースティシャル広告ロードイベント処理用インタフェース

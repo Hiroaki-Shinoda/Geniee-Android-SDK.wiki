@@ -8,7 +8,7 @@
 Geniee SDK をプロジェクトにインストール必要です。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとプロトコル
+## クラスとインタフェース
 Android バナー広告配信には、下記クラスを使用します。
 - GNAdView 非同期でバナー広告を取得、表示用クラス
 - GNAdEventListener バナー広告サイクルイベント処理用インタフェース
