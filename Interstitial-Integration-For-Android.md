@@ -17,10 +17,10 @@ Android インタースティシャル広告配信には、下記クラスを使
 
 1. `GNInterstitial`ををインポートします。
     ```java
-    import jp.co.geniee.gnadsdk.common.GNAdLogger;
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
-    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
+    import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
 2. `GNInterstitialListener`、`GNInterstitialDialogListener`インタフェースを実装します。
