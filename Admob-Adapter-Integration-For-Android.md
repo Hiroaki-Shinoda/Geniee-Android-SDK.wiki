@@ -29,13 +29,13 @@ AdMobメディエーションAdapterを使用することで、AdMob SDK から 
 AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
 1. AdMob SDK の導入  
-  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
+  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#play)
 
 2. AdMob SDK バナー広告の実装  
-  [AdMob SDK バナー広告の実装](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#ios)
+  [AdMob SDK バナー広告の実装](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#play)
 
 3. Geniee SDK の導入  
-  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
 ## AdMob SDK 経由 Geniee 広告配信の実装
 
@@ -51,75 +51,71 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
     詳細手順：[カスタム イベントの作成](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
 
     - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
-    - Class Name : `GNAdMediationAdapter`
+    - Class Name : `jp.co.geniee.gnadsdk.banner.GNAdMediationAdapter`
     - Parameter : GenieeのAppID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
 
 3. GNAdMediationAdapterライブラリの追加
 
-    libAdsMediation/GNAdAdMobAdapter下の `libGNAdMediationAdapter-(version_number).a` をプロジェクトに追加します。  
-    追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
-
-4. ビルド設定の「Other Linker Flags」に `-ObjC` の指定
-
-    アプリのターゲットのビルド設定にある「Other Linker Flags」に `-ObjC` を追加します。
+    libAdsMediation/GNAdAdMobAdapter下の `GNAdMediationAdapter-(version_number).jar` をプロジェクトに追加します。  
+    - プロジェクトのlibs フォルダに jar ライブラリをコピーします。
+    - 追加したjarファイルを右クリックして'Add as Library'選択します。
 
 ## AdMob SDK バナー広告の実装例
 
 - AdMob SDK バナー広告の実装より、メディエーションの広告を配信できます。
-    ```objc
-    //  MyViewController.h
+```java
+import android.os.Bundle;
+import android.app.Activity;
+import android.widget.LinearLayout;
+import com.google.android.gms.ads.*;
 
-    #import <UIKit/UIKit.h>
-    #import "GADBannerView.h"
-    #import "GADBannerViewDelegate.h"
+public class GenieeSampleAdMobAdapter extends Activity {
+    private AdView adView;
 
-    @interface ViewController : UIViewController <GADBannerViewDelegate> {
-        GADBannerView *bannerView_;
-    }
-    @end
-    ```
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.main);
 
-    ```objc
-    //  MyViewController.m
+        // Create the adView.
+        adView = new AdView(this);
+        // Set AdMob_Mediation_ID
+        adView.setAdUnitId("Your_AdMob_Mediation_ID");
+        adView.setAdSize(AdSize.BANNER);
 
-    #import "ViewController.h"
+        // Add the AdView to the view hierarchy. The view will have no size
+        // until the ad is loaded. This code assumes you have a LinearLayout with
+        // attribute android:id="@+id/mainLayout" in your main.xml.
+        LinearLayout layout = (LinearLayout)findViewById(R.id.mainLayout);
+        layout.addView(adView);
 
-    @implementation MyViewController
-
-    - (void)viewDidLoad
-    {
-        [super viewDidLoad];
-        
-        // Create a view of the standard size at the top of the screen.
-        bannerView_ = [[GADBannerView alloc] initWithFrame:CGRectMake(0.0,20.0,
-                                                GAD_SIZE_320x50.width,
-                                                GAD_SIZE_320x50.height)];
-        
-        // Change the ad unit ID to AdMob_Mediation_ID.
-        bannerView_.adUnitID = @"YOUR_ADMOB_BANNER_UNIT_ID";
-        
-        // Set reference to the current root view controller.
-        // and then add to view layer
-        bannerView_.delegate = self;
-        bannerView_.rootViewController = self;
-        [self.view addSubview:bannerView_];
-        
-        bannerView_.center =
-        CGPointMake(self.view.center.x, bannerView_.center.y);
-        // Load the ads with a general ad request.
-        [bannerView_ loadRequest:[GADRequest request]];
+        // Start loading the ad in the background.
+        AdRequest adRequest = new AdRequest.Builder().build();
+        adView.loadAd(adRequest);
     }
 
-    #pragma mark GADBannerViewDelegate impl
-
-    // We've received an ad successfully.
-    - (void)adViewDidReceiveAd:(GADBannerView *)adView {
-        NSLog(@"Received ad successfully");
+    @Override
+    public void onDestroy() {
+        if (adView != null) {
+            adView.destroy();
+        }
+        super.onDestroy();
+    }
+    
+    @Override
+    public void onPause() {
+        if (adView != null) {
+            adView.pause();
+        }
+        super.onPause();
     }
 
-    - (void)adView:(GADBannerView *)view
- didFailToReceiveAdWithError:(GADRequestError *)error {
-        NSLog(@"Failed to receive ad with error: %@", [error localizedFailureReason]);
+    @Override
+    public void onResume() {
+      super.onResume();
+      if (adView != null) {
+          adView.resume();
+      }
     }
-
-    @end
+}
+```
