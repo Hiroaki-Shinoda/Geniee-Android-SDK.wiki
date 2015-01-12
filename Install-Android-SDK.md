@@ -42,7 +42,6 @@
 マニフェストファイル AndroidManifest.xml に必要情報を記述します。
 
 1. SDKが使用するアクティビティの情報を記述します。
-    - バナー広告を使用している場合
     ```java
     <activity android:name="jp.co.geniee.gnadsdk.banner.GNAdWebActivity"
 	android:label="@string/app_name" android:screenOrientation="portrait"/>
