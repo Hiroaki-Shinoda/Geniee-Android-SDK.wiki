@@ -10,8 +10,8 @@ Geniee SDK をプロジェクトにインストール必要です。
 ## クラスとインタフェース
 Android インタースティシャル広告配信には、下記クラスを使用します。
 - GNInterstitial 非同期でインタースティシャル広告を取得、表示用クラス
-- GNInterstitialListener インタースティシャル広告ロードイベント処理用インタフェース
-- GNInterstitialDialogListener インタースティシャル広告クリックイベント処理用インタフェース
+- GNInterstitialListener 広告ロードイベント処理用インタフェース
+- GNInterstitialDialogListener 広告クリックイベント処理用インタフェース
 
 ## インタースティシャル広告の初期化
 
@@ -70,10 +70,10 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 - MyViewControllerの実装例：
     ```java
-import jp.co.geniee.gnadsdk.common.GNAdLogger;
-import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
-import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
-import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
+    import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
+    import jp.co.geniee.gnadsdk.common.GNAdLogger;
 
 public class GenieeSampleInterstitial extends Activity implements GNInterstitialListener, GNInterstitialDialogListener
 {
