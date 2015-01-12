@@ -36,11 +36,11 @@ Android インタースティシャル広告配信には、下記クラスを使
     ```
 
 4. `GNInterstitial` のインスタンスを初期化します。
-    - 初期化 API
+  - 初期化 API
     ```java
     public GNInterstitial(Context context, int appid)
     ```
-    - 初期化 API の使用例
+  - 初期化 API の使用例
     ```java
     interstitial = new GNInterstitial(this, YOUR_SSP_APP_ID);
     ```

@@ -5,112 +5,111 @@
 ## 実装準備
 動画広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとプロトコル
-iOS 動画広告配信には、下記クラスを使用します。
+## クラスとインタフェース
+Android 動画広告配信には、下記クラスを使用します。
 - GNAdVideo 非同期で動画広告を取得、表示用クラス
-- GNAdVideoDelegate インタースティシャルサイクルイベント処理用プロトコル
+- GNAdVideoListener 広告ロードとクリックサイクルイベント処理用インタフェース
 
 ## 動画広告の初期化
 
-1. `GNAdVideo.h`ををインポートします。
-    ```objc
-    #import "GNAdVideo.h"
+1. `GNAdVideo`ををインポートします。
+    ```java
+    import jp.co.geniee.gnadsdk.video.GNAdVideo;
+    import jp.co.geniee.gnadsdk.video.GNAdVideo.GNAdVideoListener;
+    import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNAdVideoDelegate`プロトコルを採用します。
-    ```objc
-    @interface MyViewController : UIViewController<GNAdVideoDelegate>
+2. `GNAdVideoListener`インタフェースを実装します。
+    ```java
+    public class GNAdSampleVideo extends Activity implements GNAdVideoListener
     {
     }
     ```
 
 3. `GNAdVideo`の変数を宣言します。
     ```objc
-    GNAdVideo *_videoAd;
+    GNAdVideo videoAd = null;
     ```
 
 4. `GNAdVideo` のインスタンスを初期化します。
-    ```objc
-    _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
+  - 初期化 API
+    ```java
+    public GNAdVideo(Context context, int appid)
     ```
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+  - 初期化 API の使用例
+    ```java
+    videoAd = new GNAdVideo(this, YOUR_SSP_APP_ID_FOR_VIDEO);
+    ```
+thisパラメータは、アプリのContextを設定します。
+YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します。
 
-5. `GNAdVideo`のdelegateを設定します。  
-動画広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNAdVideoDelegate`プロトコルを採用したインスタンス変数を設定します。
-    ```objc
-    _videoAd.delegate = self;
+5. `GNAdVideoListener`インタフェースの実装クラスを設定します。
+動画広告処理サイクルイベントのは、インタフェースの実装クラス経由で通知されます。  
+`GNAdVideoListener`インタフェースの実装した変数を設定します。
+    ```java
+    videoAd.setListener(this);
     ```
 
-6. `GNAdVideo`のrootViewControllerを設定します。
-    ```objc
-    _videoAd.rootViewController = self;
-    ```
+- GNAdSampleVideo の実装例：
+    ```java
+    import jp.co.geniee.gnadsdk.video.GNAdVideo;
+    import jp.co.geniee.gnadsdk.video.GNAdVideo.GNAdVideoListener;
+    import jp.co.geniee.gnadsdk.common.GNAdLogger;
+    
+    public class GNAdSampleVideo extends ActionBarActivity implements GNAdVideoListener {
+    private GNAdVideo videoAd = null;
 
-7. `GNAdVideo` のインスタンスをリリースする際に、delegateを`nil`に設定します。
-    ```objc
-    - (void)dealloc
-    {
-        _videoAd.delegate = nil;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_gnad_sample_video);
+
+        // Initializes a GNAdVideo
+        videoAd = new GNAdVideo(this, YOUR_SSP_APP_ID_FOR_VIDEO);
+        // The alternative interstitial ad will be shown when no video ad.
+        //videoAd.setAlternativeInterstitialAppID(YOUR_SSP_APP_ID_FOR_INTERSTITIAL);
+        videoAd.setListener(this);
+        //videoAd.setAutoCloseMode(false);            // Optional mode to automatically close after playing a video ad. Default: true
+        //videoAd.setShowRate(100);                   // (Optional) Ad display frequency. (percentage)：Set the number between 0-100 (%). Default: 100
+        //videoAd.setShowLimit(0);                    // (Optional) The maximum ad display numbers per app use. : Set the number 0 or higher. Default: 0 (No limited)
+        //videoAd.setShowReset(0);                    // (Optional) The maximum reset fraction number of ad display per app
+        //videoAd.setLogPriority(GNAdLogger.INFO);    // (Optional) log level
+        //videoAd.setGeoLocationEnable(true);         // (Optional) location optimization. Default: false
     }
-    ```
-
-- MyViewControllerの実装例：
-    ```objc
-    // MyViewController.h
-
-    #import "GNAdVideo.h"
-
-    @interface MyViewController : UIViewController<GNAdVideoDelegate>
-    {
-       GNAdVideo *_videoAd;
-    }
-    @end
-    ```
-
-    ```objc
-    //  MyViewController.m
-
-    @implementation MyViewController
-
-    - (void)viewDidLoad {
-        [super viewDidLoad];
-
-        _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
-        _videoAd.delegate = self;
-        _videoAd.rootViewController = self;
-    }
-
-    - (void)dealloc
-    {
-        _videoAd.delegate = nil;
-    }
-    @end
     ```
 
 ## 動画広告のロード
 
 動画広告表示用タグを Ad サーバから取得します。
-- 取得成功場合、delegateの`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
-- 取得失敗場合、delegateの`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
-
-    ```objc
-    [_videoAd load];
+- 取得成功場合、GNAdVideoListener`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
+- 取得失敗場合、GNAdVideoListener`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
+  - ロード API
+    ```java
+    public void load(Activity activity)
     ```
+  - ロード API の使用例
+    ```java
+    videoAd.load(this);
+    ```
+  - パラメータ`this`：カレント画面のActivityの変数
 
 ## 動画広告の表示
 
-取得した広告タグをUIViewController画面で表示します。
+取得した広告タグを Intent 画面で表示します。
 - 広告タグ取得が成功した場合、動画広告を表示します。
 - 広告タグ取得が失敗した場合、動画広告を表示しません。
-
-    ```objc
-    BOOL is_show = [_videoAd show:self];
+  - 表示 API
+    ```java
+    public boolean show(Activity activity)
+    ```
+  - 表示 API の使用例
+    ```java
+    boolean is_show = videoAd.show(this);
     ```
 
-    - パラメータ`self`：カレント画面のViewControllerの変数
+    - パラメータ`this`：カレント画面のActivityの変数
     - 戻り値`is_show`：動画広告を表示したかしないかのフラグ
 
 ## 動画広告の更新
@@ -122,48 +121,29 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 - 動画広告の在庫がない、取得失敗時、代替インタースティシャル広告を表示できます。  
 - 代替インタースティシャル広告の設定には、インタースティシャル広告枠の管理IDを設定します。
 
-    ```objc
-    [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
+    ```java
+    videoAd.setAlternativeInterstitialAppID(YOUR_SSP_APP_ID_FOR_INTERSTITIAL);
     ```
 
-## GNAdVideoDelegateプロトコル
+## GNAdVideoListener インターフェース
 
-- `GNAdVideoDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+- `GNAdVideoListener`のコールバック関数実装し、広告ロードとクリックイベントを受け取ります。
 
-    ```objc
-    @protocol GNAdVideoDelegate <NSObject>
-
-    @required
-
-    /// 広告データの読み込みが完了した時に送られます。
-    - (void)onGNAdVideoReceiveSetting;
-
-    @optional
-
-    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
-    - (void)onGNAdVideoFailedToReceiveSetting;
-
-    /// 動画広告画面が閉じられる直後に送られます。
-    - (void)onGNAdVideoClose;
-
-    /// 管理画面より、広告画面に設置したボタンがタップされ、
-    /// 代替インタースティシャル広告画面が閉じられる直後に送られます。
-    /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
-    - (void)onGNAdVideoButtonClick:(NSUInteger)nButtonIndex;
-
-    @end
+    ```java
+    public static abstract interface GNAdVideoListener
+    {
+        // 広告データの読み込みが完了した時に送られます。
+        public abstract void onGNAdVideoReceiveSetting();
+        
+        // ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+        public abstract void onGNAdVideoFailedToReceiveSetting();
+        
+        // 動画広告画面が閉じられる直後に送られます。
+        public abstract void onGNAdVideoClose();
+        
+        // 管理画面より、代替インタースティシャル広告画面に設置したボタンがタップされ、
+        // インタースティシャル広告画面が閉じられる直後に送られます。
+        // タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
+        public abstract void onGNAdVideoButtonClick(int nButtonIndex);
+    }
     ```
-
-## SwiftからiOS SDK の利用について
-
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
-
-    ```objc
-    #import "GNAdVideo.h"
-    ````
-- ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
-![image](images/swift-bridging.png)
