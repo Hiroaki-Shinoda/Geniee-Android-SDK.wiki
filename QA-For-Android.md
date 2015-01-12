@@ -1,46 +1,20 @@
 ## よくある質問(Ｑ＆Ａ)
 
-Q: 「ARC」を使わないタイプの SDK はありますか。
-
-A: 非ARCプロジェクトにARCを有効にすることで、ARCのSDKを正しくリンクできます。
-    [ARC有効の設定手順](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)  
-    また、ARC有効の設定は、他の非ARCのライブラリに影響を及ばすことはありません。
-
----
-
 Q: SDKに設定する`APP_ID`は、どのようなIDですか。
 
 A: Geniee 側から発行した枠の管理用IDです。
 
 ---
 
-Q: SDKに設定する`adSizeType`引数の種類の意味を教えてお願いします。
+Q: SDKに設定する`GNAdSize`引数の種類の意味を教えてお願いします。
 
-A: 引数の種類について、[広告サイズタイプの設定](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)を参照お願いします。
+A: 引数の種類について、[広告のサイズタイプの設定](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Banner-Integration-For-Android)を参照お願いします。
 
 ---
 
 Q: 320x100サイズの広告枠が上方部にずれて掲載されています。
 
-A: SDK の実装ソースの`adSizeType`パラメータに`GNAdSizeTypeW320H100`を設定お願いします。
-
----
-
-Q: `Undefined _OBJC_CLASS_$_ASIdentifierManager`のビルドエラーがあります。
-
-A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加お願いします。
-
----
-
-Q: SDK は、64 bitをサポートできますか。
-
-A: はい、32 bit / 64 bit 両方ををサポートできます。
-
----
-
-Q: SDK は、swift言語をサポートできますか。
-
-A: はい、Objective-C bridging headerを使用することで、swift言語をサポートできます。
+A: SDK の実装ソースの`GNAdSize`パラメータに`GNAdSize.W320H100`を設定お願いします。
 
 ---
 
