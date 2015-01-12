@@ -68,14 +68,14 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     interstitial.setDefaultHtml(strHtml);
     ```
 
-- MyViewControllerの実装例：
+- GNAdSampleInterstitial の実装例：
     ```java
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialDialogListener;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
 
-public class GenieeSampleInterstitial extends Activity implements GNInterstitialListener, GNInterstitialDialogListener
+public class GNAdSampleInterstitial extends Activity implements GNInterstitialListener, GNInterstitialDialogListener
 {
     private GNInterstitial interstitial = null;
     
