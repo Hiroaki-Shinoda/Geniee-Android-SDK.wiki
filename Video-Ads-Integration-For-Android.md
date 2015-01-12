@@ -29,21 +29,24 @@ Android 動画広告配信には、下記クラスを使用します。
     ```
 
 3. `GNAdVideo`の変数を宣言します。
-    ```objc
+    ```java
     GNAdVideo videoAd = null;
     ```
 
 4. `GNAdVideo` のインスタンスを初期化します。
   - 初期化 API
+  
     ```java
     public GNAdVideo(Context context, int appid)
     ```
   - 初期化 API の使用例
+  
     ```java
     videoAd = new GNAdVideo(this, YOUR_SSP_APP_ID_FOR_VIDEO);
     ```
-thisパラメータは、アプリのContextを設定します。
-YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します。
+    
+    - thisパラメータは、アプリのContextを設定します。
+    - YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します。
 
 5. `GNAdVideoListener`インタフェースの実装クラスを設定します。
 動画広告処理サイクルイベントのは、インタフェースの実装クラス経由で通知されます。  
@@ -86,14 +89,16 @@ YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します�
 - 取得成功場合、GNAdVideoListener`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
 - 取得失敗場合、GNAdVideoListener`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
   - ロード API
+  
     ```java
     public void load(Activity activity)
     ```
   - ロード API の使用例
+  
     ```java
     videoAd.load(this);
     ```
-  - パラメータ`this`：カレント画面のActivityの変数
+    - パラメータ`this`：カレント画面のActivityの変数
 
 ## 動画広告の表示
 
@@ -101,6 +106,7 @@ YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します�
 - 広告タグ取得が成功した場合、動画広告を表示します。
 - 広告タグ取得が失敗した場合、動画広告を表示しません。
   - 表示 API
+  
     ```java
     public boolean show(Activity activity)
     ```
