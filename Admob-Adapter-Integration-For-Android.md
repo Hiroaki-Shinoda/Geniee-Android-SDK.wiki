@@ -79,8 +79,8 @@ public class GenieeSampleAdMobAdapter extends Activity {
 
         // Create the adView.
         adView = new AdView(this);
-        // Set AdMob_Mediation_ID
-        adView.setAdUnitId("Your_AdMob_Mediation_ID");
+        // Set MY_ADMOB_AD_UNIT_ID
+        adView.setAdUnitId("MY_ADMOB_AD_UNIT_ID");
         adView.setAdSize(AdSize.BANNER);
 
         // Add the AdView to the view hierarchy. The view will have no size
