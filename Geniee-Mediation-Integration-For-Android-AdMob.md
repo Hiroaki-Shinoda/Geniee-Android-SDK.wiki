@@ -5,13 +5,13 @@ AdMob Adapter For Geniee Mediationを使用することで、Geniee SDK から A
 AdMob Adapter For Geniee Mediation 導入に必要な SDK の導入は次の通りです。
 
 1. Geniee SDK の導入  
-  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
 2. Geniee SDK バナー広告の実装  
-  [Geniee SDK バナー広告の実装](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
+  [Geniee SDK バナー広告の実装](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Banner-Integration-For-Android)
 
 3. AdMob SDK の導入  
-  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
+  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#play)
 
 ## Geniee SDK 経由 Admob 広告配信の実装
 
@@ -24,23 +24,22 @@ AdMob Adapter For Geniee Mediation 導入に必要な SDK の導入は次の通�
     <!--geniee_sdk_tagtype_mediation
     {
         "label":"GNAd-Mediation-Admob",
-        "class":"GNAdMediationAdmobAdapter",
+        "class":"jp.co.geniee.gnadsdk.mediation.GNAdMediationAdmobAdapter",
         "parameter":"YOUR_ADMOB_AD_UNIT_ID"
     }
     geniee_sdk_tagtype_mediation-->
     ```
     - label : 広告SDK識別用ラベル、任意設定が可能です。例：GNAd-Mediation-Admob
-    - class : `GNAdMediationAdmobAdapter`
+    - class : `jp.co.geniee.gnadsdk.mediation.GNAdMediationAdmobAdapter`
     - parameter : Admob SDK広告リクエストの情報になります、Admobの広告ユニットIDになります
 
-3. GNAdMediationAdmobAdapterライブラリの追加
+3. Admob Ads SDK 広告の AdActivity の宣言
 
-    libAdsMediation/GNAdMediation/Admob下の `libGNAdMediationAdmobAdapter.a` をプロジェクトに追加します。  
-    追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
-
-4. ビルド設定の「Other Linker Flags」に `-ObjC` の指定
-
-    アプリのターゲットのビルド設定にある「Other Linker Flags」に `-ObjC` を追加します。
+    - AndroidManifest.xml で com.google.android.gms.ads.AdActivity 宣言します。
+    ```java
+    <activity android:name="com.google.android.gms.ads.AdActivity"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
+    ```
 
 ## テスト広告を受け取る端末の指定（オプション）
 
@@ -48,19 +47,14 @@ AdMob Adapter For Geniee Mediation 導入に必要な SDK の導入は次の通�
 無駄な表示回数が発生しないよう、このプロパティは開発段階でのみ使用します。  
 SDK が適切に組み込まれていることを確認するには、テストする端末を追加し、表示されたテスト広告をクリックします。
 
-1. コンソールログで、次のように端末の識別子を出力します。
-2. 出力した DEVICE_IDENTIFIER を GNAdView.requestExtra の「AdmobTestDevice」キーの値に設定します。  
+1. logcatログで、次のように端末の識別子を出力します。
+2. 出力した DEVICE_IDENTIFIER を GNAdView.requestExtraの「AdmobTestDevice」キーの値に設定します。  
     ```log
-    <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
+    builder.addTestDevice("5BBF86B841D6ED58B0730E884FA23022") to get test ads on this device.
     ```
 
-    ```objc
-    //  MyViewController.m
-
-    NSMutableDictionary *requestExtra = [NSMutableDictionary dictionary];
-    requestExtra[@"AdmobTestDevice"] = [NSArray arrayWithObjects:
-                                            @"YOUR_SIMULATOR_IDENTIFIER",
-                                            @"YOUR_DEVICE_IDENTIFIER",
-                                            nil];
-    _adView.requestExtra = requestExtra;
+    ```java
+    Bundle requestExtra = new Bundle();
+    requestExtra.putString("AdmobTestDevice", "5BBF86B841D6ED58B0730E884FA23022");
+    adView.setRequestExtra(requestExtra);
     ```
