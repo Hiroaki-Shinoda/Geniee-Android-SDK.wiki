@@ -64,18 +64,20 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
 - AdMob SDK バナー広告の実装より、メディエーションの広告を配信できます。
 ```java
+import android.support.v7.app.ActionBarActivity;
 import android.os.Bundle;
-import android.app.Activity;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.LinearLayout;
 import com.google.android.gms.ads.*;
 
-public class GenieeSampleAdMobAdapter extends Activity {
+public class GNAdSampleAdMobAdapter extends ActionBarActivity {
     private AdView adView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.main);
+        setContentView(R.layout.activity_gnad_sample_admob_adapter);
 
         // Create the adView.
         adView = new AdView(this);
@@ -101,7 +103,7 @@ public class GenieeSampleAdMobAdapter extends Activity {
         }
         super.onDestroy();
     }
-    
+
     @Override
     public void onPause() {
         if (adView != null) {
@@ -112,10 +114,10 @@ public class GenieeSampleAdMobAdapter extends Activity {
 
     @Override
     public void onResume() {
-      super.onResume();
-      if (adView != null) {
-          adView.resume();
-      }
+        super.onResume();
+        if (adView != null) {
+            adView.resume();
+        }
     }
 }
 ```
