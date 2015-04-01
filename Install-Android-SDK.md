@@ -20,6 +20,7 @@
 
 2. プロジェクトにファイルを追加します。
   - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
+  - libs フォルダーが存在しない場合、必要に応じて作成します。
     - `GNAdSDK-<version_number>.jar`
     - `google-play-services.jar`
   - values フォルダに google-play-services の `version.xml` をコピーします。
