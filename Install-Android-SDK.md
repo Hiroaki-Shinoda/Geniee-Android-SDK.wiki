@@ -34,7 +34,7 @@
         compile fileTree(dir: 'libs', include: ['*.jar'])
         compile 'com.android.support:appcompat-v7:21.0.3'
         compile files('libs/google-play-services.jar')
-        compile files('libs/GNAdSDK-2.0.8-aladdin.jar')
+        compile files('libs/GNAdSDK-2.0.9.jar')
     }
     ```
 ![image](images/build-path.png)
