@@ -101,9 +101,10 @@ public class GNAdSampleInterstitial extends ActionBarActivity implements GNInter
 
 ## インタースティシャル広告のロード
 
-インタースティシャル広告表示用タグを Ad サーバから取得します。
-- 取得成功場合、GNInterstitialListener`onReceiveSetting()`コールバック関数で通知されます。
-- 取得失敗場合、GNInterstitialListener`onFailedToReceiveSetting()`コールバック関数で通知されます。
+インタースティシャル広告表示用タグを Ad サーバからロードします。  
+GNInterstitial は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
+- ロード成功場合、GNInterstitialListener`onReceiveSetting()`コールバック関数で通知されます。
+- ロード失敗場合、GNInterstitialListener`onFailedToReceiveSetting()`コールバック関数で通知されます。
     - ロード API
     ```java
     public void load(Activity activity)
@@ -117,20 +118,21 @@ public class GNAdSampleInterstitial extends ActionBarActivity implements GNInter
 
 ## インタースティシャル広告の表示
 
-取得した広告タグをIntent画面で表示します。
-- 広告タグ取得が成功した場合、インタースティシャル広告を表示します。
-- 広告タグ取得が失敗した場合、インタースティシャル広告を表示しません。
+インタースティシャルを表示する準備ができたら、表示する前に準備できているかどうかを確認します。
+- 次の例では、画面遷移時にインタースティシャルを表示します。
     - 表示 API
     ```java
+    public boolean isReady()
     public boolean show(Activity activity)
     ```
     - 表示 API の使用例
     ```java
-    boolean is_show = interstitial.show(this);
+    if(interstitial.isReady()) {
+        interstitial.show(this);
+    }
     ```
 
     - パラメータ`this`：カレント画面のActivityの変数
-    - 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
 
 ## インタースティシャル広告の更新
 
