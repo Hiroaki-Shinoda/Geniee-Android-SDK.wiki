@@ -86,9 +86,10 @@ Android 動画広告配信には、下記クラスを使用します。
 
 ## 動画広告のロード
 
-動画広告表示用タグを Ad サーバから取得します。
-- 取得成功場合、GNAdVideoListener`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
-- 取得失敗場合、GNAdVideoListener`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
+動画広告表示用タグを Ad サーバからロードします。  
+GNAdVideo は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
+- ロード成功場合、GNAdVideoListener`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
+- ロード失敗場合、GNAdVideoListener`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
   - ロード API
   
     ```java
@@ -103,17 +104,19 @@ Android 動画広告配信には、下記クラスを使用します。
 
 ## 動画広告の表示
 
-取得した広告タグを Intent 画面で表示します。
-- 広告タグ取得が成功した場合、動画広告を表示します。
-- 広告タグ取得が失敗した場合、動画広告を表示しません。
+動画広告を表示する準備ができたら、表示する前に準備できているかどうかを確認します。
+- 次の例では、画面遷移時に動画広告を表示します。
   - 表示 API
   
     ```java
+    public boolean isReady()
     public boolean show(Activity activity)
     ```
   - 表示 API の使用例
     ```java
-    boolean is_show = videoAd.show(this);
+    if (videoAd.isReady()) {
+        videoAd.show(this);
+    }
     ```
 
     - パラメータ`this`：カレント画面のActivityの変数
