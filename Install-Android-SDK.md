@@ -18,15 +18,25 @@
 
 1. Geniee Android SDK を解凍します。
 
-2. プロジェクトにファイルを追加します。
-  - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
+2. プロジェクトに広告SDKを追加します。
   - libs フォルダーが存在しない場合、必要に応じて作成します。
+  - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
-    - `google-play-services.jar`
-  - values フォルダに google-play-services の `version.xml` をコピーします。
   - 追加したjarファイルを右クリックして'Add as Library'選択します。
   - `app/build.gradle`の'dependencies'に追加されていることを確認します。
   - 'Project Structure'の'Dependencies'に追加されていることを確認します。
+3. プロジェクトにGoogle Play Services SDKを追加します。
+  - Google Play Services SDK既に導入済み場合、追加必要ない。
+  - 追加方法１（推奨）
+    - Google Developers公式サイト[Setting Up Google Play Services](https://developers.google.com/android/guides/setup)
+  - 追加方法２
+    - libs フォルダに jar ファイルをコピーします。
+      - `google-play-services.jar`
+    - values フォルダに google-play-services の `version.xml` をコピーします。
+    - 追加したjarファイルを右クリックして'Add as Library'選択します。
+    - `app/build.gradle`の'dependencies'に追加されていることを確認します。
+    - 'Project Structure'の'Dependencies'に追加されていることを確認します。
+
 ![image](images/add-sdk.png)
 ![image](images/add-as-lib.png)
     ```java
