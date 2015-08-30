@@ -4,7 +4,7 @@
 
 ## 実装準備
 ネイティブ広告の実装準備は、下記スタートガイドから行ってください。
-Geniee SDK をプロジェクトにインストールする必要があります。
+Geniee SDK をプロジェクトにインストールする必要があります。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
 ## クラスとインタフェース
