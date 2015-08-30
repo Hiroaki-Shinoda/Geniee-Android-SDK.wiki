@@ -37,19 +37,19 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 4. `GNNativeAdRequest` のインスタンスを初期化します。
-  - 初期化 API
-    ```java
+  - 初期化 API  
+    ```
     public GNNativeAdRequest(Context context, String zoneids)
     ```
-  - 初期化 API の使用例
-    ```java
-    nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
+  - 初期化 API の使用例  
     ```
-thisパラメータは、アプリのContextを設定します。
+    nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
+    ```  
+thisパラメータは、アプリのContextを設定します。  
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
-5. `GNNativeAdRequestListener`インタフェースの実装クラスを設定します。
-ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。
+5. `GNNativeAdRequestListener`インタフェースの実装クラスを設定します。  
+ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
 `GNNativeAdRequestListener`インタフェースの実装した変数を設定します。
     ```java
     nativeAdRequest.setAdListener(this);
