@@ -61,16 +61,16 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     ```
 thisパラメータは、アプリのContextを設定します。
 
-7. `GNNativeAdRequestListener`インタフェースの実装
-`GNNativeAdRequestListener`のコールバック関数を実装し、
+7. `GNNativeAdRequestListener`インタフェースの実装  
+`GNNativeAdRequestListener`のコールバック関数を実装し、  
 ネイティブ広告のロードイベントの結果を受け取ります。
     ```java
     public abstract void onNativeAdsLoaded(GNNativeAd[] nativeAds);
     public abstract void onNativeAdsFailedToLoad();
     public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
     ```
-受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。
-複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。
+受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
+複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
 配列`nativeAds`の要素数：
     - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
     - 複数個　`GNNativeAdRequest` 初期化時、APP_IDを複数指定した場合
@@ -159,21 +159,12 @@ thisパラメータは、アプリのContextを設定します。
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         ViewHolder holder;
-        if (convertView == null) {
-            convertView = inflater.inflate(itemLayout, parent, false);
-            holder = new ViewHolder();
-            holder.textView = (TextView) convertView.findViewById(R.id.textView);
-            holder.imageView = (ImageView) convertView.findViewById(R.id.imageView);
-            convertView.setTag(holder);
-        } else {
-            holder = (ViewHolder) convertView.getTag();
-        }
 
         Object cell = getItem(position);
         //SDK: Rendering NativeAd content
         if (cell instanceof GNNativeAd) {
             holder.textView.setText(((GNNativeAd)cell).title);
-            holder.imageView.setTag(((GNNativeAd)cell).screenshots_url);
+            holder.imageView.setTag(((GNNativeAd)cell).icon_url);
             new ImageGetTask(holder.imageView, ((GNNativeAd)cell).icon_url).execute();
             //SDK: Report impression
             ((GNNativeAd)cell).onTrackingImpression();
@@ -221,10 +212,10 @@ thisパラメータは、アプリのContextを設定します。
 
 ## ランディングページの画面遷移の制御
 
-広告のランディングページは、デフォルトで外部ブラウザで起動しますが、
-`GNNativeAdRequestListener`のコールバック関数を実装し、
-ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。
-また、関数の戻り値によって、外部ブラウザの起動を制御します。
+広告のランディングページは、デフォルトで外部ブラウザで起動しますが、  
+`GNNativeAdRequestListener`のコールバック関数を実装し、  
+ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
+また、関数の戻り値によって、外部ブラウザの起動を制御します。  
 `true` を返した場合、アプリ側`landingURL` をリクエストする必要があります。
 - false 外部ブラウザを起動します。
 - true 外部ブラウザを起動しません。
