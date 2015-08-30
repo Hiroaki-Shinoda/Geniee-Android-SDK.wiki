@@ -1,4 +1,4 @@
-**[[目次|Home]]**
+**[[目次|Home]]**  
 **スタートガイド**
   - [[App IDの取得|Get-AppID]]
   - [[広告SDKの導入|Install-Android-SDK]]
