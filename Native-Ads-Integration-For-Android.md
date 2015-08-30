@@ -7,11 +7,11 @@
 Geniee SDK をプロジェクトにインストールする必要があります。
 [スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとプロトコル
+## クラスとインタフェース
 Android ネイティブ広告配信には、下記クラスを使用します。
 - GNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
 - GNNativeAd ネイティブ広告の情報を提供するためのクラス
-- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのプロトコル
+- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのインタフェース
 
 ## ネイティブ広告の取得
 
@@ -28,13 +28,12 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 2. `GNNativeAdRequestListener`インタフェースを実装します。
     ```java
     public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    {
     }
     ```
 
 3. `GNNativeAdRequest`の変数を宣言します。
     ```java
-    GNNativeAdRequest nativeAdRequest = null;
+    GNNativeAdRequest nativeAdRequest;
     ```
 
 4. `GNNativeAdRequest` のインスタンスを初期化します。
