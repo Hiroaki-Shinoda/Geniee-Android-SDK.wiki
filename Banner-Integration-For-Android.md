@@ -202,6 +202,38 @@ public interface GNAdEventListener {
 }
     ```
 
+### ランディングページの画面遷移の制御
+
+広告のランディングページは、デフォルトで外部ブラウザで起動します。  
+`GNAdEventListener`のコールバック関数実装し、  
+ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
+また、関数の戻り値によって、外部ブラウザの起動を制御します。  
+true を返した場合、アプリ側landingURL をリクエストする必要があります。  
+- false 外部ブラウザを起動します。
+- true 外部ブラウザを起動しません。
+
+    ```java
+    @Override
+    public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+        return false;
+    }
+    ```
+
+### 広告表示領域の変更とセンタリング
+
+端末で広告の表示領域を変更、センタリングすることができます。
+- 例：320x50の広告をセンタリングします。(layout/activity_gnad_sample_banner.xml)
+
+    ```java
+    <LinearLayout
+        android:id="@+id/ad_layout"
+        android:layout_width="320dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical">
+    </LinearLayout>
+    ```
+
 
 # 複数枠広告の同時取得の実装
 複数広告の同時取得は、以下の実装方法で実装します。
