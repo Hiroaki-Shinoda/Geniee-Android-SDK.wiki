@@ -316,7 +316,7 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 ### 広告のレンダリング
 
 取得した複数広告のレンダリング
-- 広告のレンダリングは、表示領域サイズ、広告サイズを指定して行います。
+- 広告のレンダリングは、広告サイズを指定して行います。
 
     ```java
     adView.showBannerWithSize(width, height);
