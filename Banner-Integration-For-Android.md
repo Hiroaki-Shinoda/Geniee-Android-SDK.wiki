@@ -215,11 +215,11 @@ public interface GNAdEventListener {
     ```
 - 複数枠同時取得の広告重複除外には、管理画面で各枠の「バナーローテーションを使用するか」のチェックを外してください。
 
-### クラスとプロトコル
+### クラスとインターフェース
 iOS 複数枠の広告同時取得には、下記クラスを使用します。
 - GNAdViewRequest 非同期で複数枠の広告を取得用クラス
 - GNAdView 表示する広告クラス
-- GNAdViewRequestDelegate 広告のロード結果を受け取る用プロトコル
+- GNAdViewRequestListener 広告のロード結果を受け取る用インターフェース
 
 ### 複数枠の広告の取得
 
