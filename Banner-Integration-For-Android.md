@@ -210,8 +210,8 @@ public interface GNAdEventListener {
 - 最大１０枠の広告を同時取得できます。
 - 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
 
-    ```objc
-    _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
+    ```java
+    multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
 - 複数枠同時取得の広告重複除外には、管理画面で各枠の「バナーローテーションを使用するか」のチェックを外してください。
 
