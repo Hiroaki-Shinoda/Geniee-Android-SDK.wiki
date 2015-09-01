@@ -319,7 +319,9 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 - 広告のレンダリングは、広告サイズを指定して行います。
 
     ```java
+    adLayout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     adView.showBannerWithSize(width, height);
+    adView.startAdLoop();
     ```
 - width 広告の幅、管理画面で枠登録際に指定した広告の幅
 - height 広告の高さ、管理画面で枠登録際に指定した広告の高さ
@@ -403,5 +405,4 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
     multiAdViewRequest.loadAds(this);
     ```
     thisパラメータは、アプリのContextを設定します。
-
 
