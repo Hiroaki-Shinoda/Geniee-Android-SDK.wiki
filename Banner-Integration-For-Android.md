@@ -226,7 +226,7 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
 
     ```java
     <LinearLayout
-        android:id="@+id/ad_layout"
+        android:id="@+id/AdviewLayout"
         android:layout_width="320dp"
         android:layout_height="50dp"
         android:layout_gravity="center_horizontal"
