@@ -358,6 +358,19 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 - width 広告の幅、管理画面で枠登録際に指定した広告の幅
 - height 広告の高さ、管理画面で枠登録際に指定した広告の高さ
 
+広告表示領域を指定して行います。
+- 例：広告を300x100の領域でセンタリングします。(layout/ad_item.xml)
+
+    ```java
+    <LinearLayout
+        android:id="@+id/ad_layout"
+        android:layout_width="300dp"
+        android:layout_height="100dp"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical">
+    </LinearLayout>
+    ```
+
 レンダリング実装例
 - ArrayAdapter の実装例：
     ```java
