@@ -5,7 +5,6 @@ WebViewを用いてアプリケーションを構築する場合に、SDKを用�
 ## 広告IDとLATの取得処理を実装する
 
 以下のような広告IDを取得するクラスを用意します。
-値を取得するメソッドにはJavaScriptから呼び出せるようにJavascriptInterfaceアノテーションを付与します。
 
 ```
 import android.content.Context;
@@ -24,7 +23,8 @@ class AdvertisingIdService {
         this.context = context;
     }
 
-    @JavascriptInterface
+    //JavaScriptから呼び出すメソッドにはJavascriptInterfaceアノテーションが必要
+    @JavascriptInterface 
     public int getLat() {
         AdvertisingIdClient.Info info = getInfo();
         return info != null && info.isLimitAdTrackingEnabled() ? 1 :0;
@@ -49,10 +49,43 @@ class AdvertisingIdService {
 
 ```
 
-また依存関係には、最新バージョンの**com.google.android.gms:play-servicesを追加**してください。
+また依存関係には、**com.google.android.gms:play-servicesを追加**してください。(最新バージョン推奨)
 AdvertisingIdClientを使用する際に必要になります。
 
-## 広告をHTMLに
+
+## 広告IDの取得処理をJavaScriptから呼び出せるように登録
+
+広告を表示する画面で広告IDが取得できるように先ほどのクラスを登録します。
+
+```
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        WebView webView = (WebView) findViewById(R.id.webview);
+        webView.getSettings().setJavaScriptEnabled(true);
+
+        // AdvertisingIdServiceオブジェクトをJavaScriptからメソッドを呼び出せるようにする。
+　　　　　　　　　　　　　　　　// JavaScript上では第二引数の名称を用いてアクセス可能 (例：service.getAdvertisingId())
+        webView.addJavascriptInterface(new AdvertisingIdService(context), "service");
+        
+　　　　　　　　　　　　　　　　webView.loadUrl("読み込むHTML");
+    }
+
+```
+
+## 広告タグを取得
+
+管理ツールから広告タグが取得できます。
+
+例：
+```
+<script src="http://1812.gsspcln.jp/sdk/t/xxxxx.js"></script>
+```
+
+## 広告を表示する画面のHTMLにJavaScriptを追加
 
 
-## 広告と同様にRTBが
+
+
