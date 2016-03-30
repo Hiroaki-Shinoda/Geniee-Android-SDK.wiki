@@ -92,7 +92,7 @@ WebVeiwで読み込むHTMLを編集し、広告を表示する箇所に広告タ
     (中略)
     <script type="text/javascript">
         var geparams = window.geparams || {}
-        geparams.aaid = service.getAdvertisingId();
+        geparams.idfa = service.getAdvertisingId();
         geparams.lat = service.getLat();
     </script>
     <script src="http://1812.gsspcln.jp/sdk/t/xxxxx.js"></script>
@@ -100,7 +100,8 @@ WebVeiwで読み込むHTMLを編集し、広告を表示する箇所に広告タ
 <body>
 ```
 
-
+以上で、広告の設置は終わりです。
+アプリを起動して確認してください。
 
 
 
