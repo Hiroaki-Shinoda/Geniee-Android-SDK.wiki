@@ -75,16 +75,31 @@ AdvertisingIdClientを使用する際に必要になります。
 
 ```
 
-## 広告タグを取得
 
-管理ツールから広告タグが取得できます。
+## 広告を表示する画面のHTMLにJavaScriptを追加
+
+管理ツールから広告タグを取得します。
 
 例：
 ```
 <script src="http://1812.gsspcln.jp/sdk/t/xxxxx.js"></script>
 ```
 
-## 広告を表示する画面のHTMLにJavaScriptを追加
+WebVeiwで読み込むHTMLを編集し、広告を表示する箇所に広告タグと広告IDおよびLATを取得するJavaScriptを挿入します。
+
+```
+<body>
+    (中略)
+    <script type="text/javascript">
+        var geparams = window.geparams || {}
+        geparams.aaid = service.getAdvertisingId();
+        geparams.lat = service.getLat();
+    </script>
+    <script src="http://1812.gsspcln.jp/sdk/t/xxxxx.js"></script>
+    (中略)
+<body>
+```
+
 
 
 
