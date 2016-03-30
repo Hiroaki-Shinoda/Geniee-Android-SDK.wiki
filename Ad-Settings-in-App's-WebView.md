@@ -49,8 +49,9 @@ class AdvertisingIdService {
 
 ```
 
-また依存関係には、**com.google.android.gms:play-servicesを追加**してください。(最新バージョン推奨)
-AdvertisingIdClientを使用する際に必要になります。
+また依存関係には、**com.google.android.gms:play-servicesを追加**してください。  
+最新のバージョンを推奨します。  
+AdvertisingIdClientを使用する際に必要になります。  
 
 
 ## 広告IDの取得処理をJavaScriptから呼び出せるように登録
@@ -100,8 +101,8 @@ WebVeiwで読み込むHTMLを編集し、広告を表示する箇所に広告タ
 <body>
 ```
 
-以上で、広告の設置は終わりです。
-アプリを起動して確認してください。
+以上で、広告の設置は終わりです。  
+アプリを起動して確認してください。 
 
 
 
