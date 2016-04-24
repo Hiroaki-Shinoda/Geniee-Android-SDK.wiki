@@ -13,6 +13,24 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 - GNNativeAd ネイティブ広告の情報を提供するためのクラス
 - GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのインタフェース
 
+## SDK初期化
+アプリのグローバルでSDK初期化します。
+
+1. グローバルでSDK初期化します。
+    ```java
+    import android.app.Application;
+    import jp.co.geniee.gnadsdk.common.GNAdSDK;
+
+    public class MyApplication extends Application {
+        GNAdSDK gnadsdk = null;
+        @Override
+        public void onCreate() {
+            GNAdSDK gnadsdk = GNAdSDK.getInstatnce(getApplicationContext());
+            gnadsdk.init();
+        }
+    }
+    ```
+
 ## ネイティブ広告の取得
 
 0. SDK をプロジェクトに追加します。[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
