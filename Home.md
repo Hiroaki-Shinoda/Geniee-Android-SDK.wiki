@@ -21,3 +21,12 @@
   - [[よくある質問(Ｑ＆Ａ)|QA-For-Android]]
   - [[Debugログ出力|Debug-Log-For-Android]]
   - [[バグ報告と改善要望|Report-For-Android]]
+
+
+## English
+
+#### Getting Started
+  - [[Install iOS SDK|Install-iOS-SDK-english]]
+
+#### Ads SDK Integration
+  - [[Native Ads|Native-Ads-Integration-For-iOS-english]]
