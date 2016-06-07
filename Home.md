@@ -26,7 +26,8 @@
 ## English
 
 #### Getting Started
-  - [[Install iOS SDK|Install-iOS-SDK-english]]
+  - [[How to Get App ID|how to get AppID-english]]
+  - [[The Introduction of Advertising SDK|The Introduction of Advertising SDK-english]]
 
 #### Ads SDK Integration
   - [[Native Ads|Native-Ads-Integration-For-iOS-english]]
