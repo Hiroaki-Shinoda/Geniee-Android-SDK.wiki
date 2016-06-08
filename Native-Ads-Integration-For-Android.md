@@ -16,7 +16,8 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 ## SDK初期化
 アプリのグローバルでSDK初期化します。
 
-1. グローバルでSDK初期化します。
+1. グローバルでSDK初期化します。  
+    (例：アプリ起動時初期化をします。)
     ```java
     import android.app.Application;
     import jp.co.geniee.gnadsdk.common.GNAdSDK;
