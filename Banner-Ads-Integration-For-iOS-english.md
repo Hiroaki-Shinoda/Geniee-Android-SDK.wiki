@@ -1,21 +1,22 @@
-## Android バナー広告の実装
+## Implementation Android BannerAds
 
-バナー広告は、アプリ画面の下部、上部に配置する広告です。  
-広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置可能です。
+Banner ads are placed at bottom or top of application screen.  
+Than size setting of AdsZone, it can be deployed as an icon-based advertising or in-line advertising.
 
-## 実装準備
-バナー広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
+## Ready to implement  
+It is necessary to install Geniee SDK to project, for ready to implement.  
+Please check this following "StartGuide".
 
-## クラスとインタフェース
-Android バナー広告配信には、下記クラスを使用します。
-- GNAdView 非同期でバナー広告を取得、表示用クラス
-- GNAdEventListener バナー広告サイクルイベント処理用インタフェース
+[StartGuide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## バナー広告の取得と表示
+## Classes and Interfaces   
+Use to deliver Android Banner ads following class.  
+- GNAdView   get a banner ads asynchronous, class for display  
+- GNAdEventListener   Banner ads cycle event processing interface
 
-1. `GNAdView`をインポートします。
+## Display and get banner ads
+
+1. Import `GNAdView`  
     ```java
     import jp.co.geniee.gnadsdk.banner.GNAdView;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
