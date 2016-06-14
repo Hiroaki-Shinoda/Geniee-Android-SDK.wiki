@@ -1,31 +1,32 @@
-# スタートガイド
+# StartGuide
 
-このガイドでは、アプリにGeniee 広告 SDK をインストール手順を説明します。
+This guide is explained that the way to install Geniee Ads SDK to Android application.
 
-インストール手順:
+How to install:
 
-1. Geniee SDK のダウンロード
-2. jarライブラリの配置
-3. マニフェストファイルの記述
+1. Download Geniee SDK
+2. Put jar-library
+3. Write Manifest file
 
-## Geniee SDK のダウンロード
+## Download Geniee SDK
 
-以下の URL から Geniee Android SDK をダウンロードします。
+Download Geniee Android SDK from following URL
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-## jarライブラリの配置
+## Put jar-library
 
-1. Geniee Android SDK を解凍します。
+1. Unzip Geniee Android SDK
 
-2. プロジェクトに広告SDKを追加します。
-  - libs フォルダーが存在しない場合、必要に応じて作成します。
-  - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
-    - `GNAdSDK-<version_number>.jar`
-  - 追加したjarファイルを右クリックして'Add as Library'選択します。
-  - `app/build.gradle`の'dependencies'に追加されていることを確認します。
-  - 'Project Structure'の'Dependencies'に追加されていることを確認します。
-3. プロジェクトにGoogle Play Services SDKを追加します。
+2. Add Ads-SDK to project  
+  - If it does not exit in libs folder, you have to create as needed.  
+  - Copy GenieeAdsSDK / jar flies to libs folder.  
+    - `GNAdSDK-<version_number>.jar`  
+  - Right-Click on jar file moved to libs folder, and select 'Add as Library'.
+  - Check to add `app/build.gradle` in 'dependencies'.
+  - Check to add 'Project Structure' in 'Dependencies'.
+
+3. Add Google Play Services SDK to project
   - Google Play Services SDK既に導入済み場合、追加必要ない。
   - 追加方法１（推奨）
     - Google Developers公式サイト[Setting Up Google Play Services](https://developers.google.com/android/guides/setup)
