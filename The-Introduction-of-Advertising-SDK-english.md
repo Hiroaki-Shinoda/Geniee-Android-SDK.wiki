@@ -22,21 +22,21 @@ Download Geniee Android SDK from following URL
   - If it does not exit in libs folder, you have to create as needed.  
   - Copy GenieeAdsSDK / jar flies to libs folder.  
     - `GNAdSDK-<version_number>.jar`  
-  - Right-Click on jar file moved to libs folder, and select 'Add as Library'.
-  - Check to add `app/build.gradle` in 'dependencies'.
-  - Check to add 'Project Structure' in 'Dependencies'.
+  - Right-Click on jar file moved to libs folder, and select 'Add as Library'.  
+  - Check to add `app/build.gradle` in 'dependencies'.  
+  - Check to add 'Project Structure' in 'Dependencies'.  
 
-3. Add Google Play Services SDK to project
-  - Google Play Services SDK既に導入済み場合、追加必要ない。
-  - 追加方法１（推奨）
-    - Google Developers公式サイト[Setting Up Google Play Services](https://developers.google.com/android/guides/setup)
-  - 追加方法２
-    - libs フォルダに jar ファイルをコピーします。
-      - `google-play-services.jar`
-    - values フォルダに google-play-services の `version.xml` をコピーします。
-    - 追加したjarファイルを右クリックして'Add as Library'選択します。
-    - `app/build.gradle`の'dependencies'に追加されていることを確認します。
-    - 'Project Structure'の'Dependencies'に追加されていることを確認します。
+3. Add Google Play Services SDK to project  
+  - If Google Play Services SDK is already installed, it is no need to add.  
+  - How to add1 (Recommended)  
+    - Google Developers Official WebSite [Setting Up Google Play Services](https://developers.google.com/android/guides/setup)  
+  - How to add2  
+    - Copy jar file to libs folder.  
+      - `google-play-services.jar`  
+    - Copy `google-play-services's version.xml` to values folder.  
+    - Right-Click on jar file added, and select 'Add as Library'.  
+    - Check you have been added in 'dependencies' of `app/build.gradle`.  
+    - Check you have been added in 'Dependencies' of 'Project Structure'.  
 ![image](images/add-sdk.png)
 ![image](images/add-as-lib.png)
     ```java
