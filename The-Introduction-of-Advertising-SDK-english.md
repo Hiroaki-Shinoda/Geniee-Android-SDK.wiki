@@ -28,8 +28,10 @@ Download Geniee Android SDK from following URL
 
 3. Add Google Play Services SDK to project  
   - If Google Play Services SDK is already installed, it is no need to add.  
+
   - How to add1 (Recommended)  
     - Google Developers Official WebSite [Setting Up Google Play Services](https://developers.google.com/android/guides/setup)  
+
   - How to add2  
     - Copy jar file to libs folder.  
       - `google-play-services.jar`  
@@ -49,11 +51,11 @@ Download Geniee Android SDK from following URL
     ```
 ![image](images/build-path.png)
 
-## マニフェストファイルの記述
-マニフェストファイル AndroidManifest.xml に必要情報を記述します。
+## Coding Manifest file  
+Code needed information to Manifest file AndroidManifest.xml.  
 
-1. SDKが使用するアクティビティの情報を記述します。
-    - マニフェストファイルの`<application>`に記述します。
+1. Coding SDK use information of activity  
+    - Code in Manifest file's `<application>`.  
     ```java
     <activity android:name="jp.co.geniee.gnadsdk.banner.GNAdWebActivity"
 	android:label="@string/app_name" android:screenOrientation="portrait"/>
@@ -69,31 +71,31 @@ Download Geniee Android SDK from following URL
     android:screenOrientation="unspecified"/>
 	```
 
-2. SDKが使用する Google Play Services SDK 情報を記述します。
-    - マニフェストファイルの`<application>`に記述します。
+2. Coding SDK use Google Play Services SDK's information  
+    - Code Manifest file's `<application>`.  
     ```java
     <meta-data android:name="com.google.android.gms.version"
 	android:value="@integer/google_play_services_version"/>
 	```
 
-3. SDKが使用するインターネットのパーミッションを記述します。
+3. Code SDK use internet permissions  
     ```java
     <uses-permission android:name="android.permission.INTERNET"/>
 	```
 
-4. SDKが使用するネットワーク接続状態確認のパーミッションを記述します。
+4. Code SDK use Network Connection Status permissions.  
     ```java
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 	```
 
-5. SDKが使用する Google Play Services SDK のパーミッションを記述します。
+5. Code SDK use Google Play Services SDK permissions.  
     ```java
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 	```
 
-6. SDKが使用する位置情報取得パーミッションを記述します。（オプション）
-    - 「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
-    - 位置情報利用しない場合については記述不要です。
+6. Code SDK use to get location information permission. (option)
+    - It is no problem coding either "ACCESS_COARSE_LOCATION" and "ACCESS_FINE_LOCATION"  
+    - If you don't use location information, no need to coding.  
     ```java
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
