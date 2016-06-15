@@ -24,17 +24,17 @@ Use to deliver Android Banner ads following class.
     import jp.co.geniee.gnadsdk.banner.GNTouchType;
     ```
 
-2. `GNAdView`の変数を宣言します。
+2. Declare `GRIdView` of variable  
     ```java
     GNAdView adView;
     ```
 
-3. `GNAdView` のインスタンスを初期化します。
-    - 初期化 API
+3. Initializes an instance of `GRIdView`  
+    - Initialization API  
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
-    - 初期化 API の使用例
+    - Example for initialization API  
     ```java
     adView = new GNAdView(
             this,
@@ -43,35 +43,35 @@ Use to deliver Android Banner ads following class.
     );
     adView.setAppId("YOUR_SSP_APP_ID");
     ```
-contextパラメータは、アプリのContextを設定します。  
-adSizeパラメータは、広告のサイズタイプを設定します。  
-touchTypeパラメータは、広告のタブタイプを設定します。  
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+context parameter sets the Context of App.  
+adSize parameter sets size type of advertising.  
+touchType parameter sets tab type of advertising.  
+YOUR_SSP_APP_ID sets management ID ad-zone in Geniee.  
 
-4. 広告を画面に追加します。
+4. Add ads to screen  
     ```java
     final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
     layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     ```
 
-5. アクティビティ画面を表示時に、広告をロード、表示します。  
+5. At the time of display the activity screen, to load the ad, and then displayed.  
     ```java
     adView.startAdLoop();
     ```
-startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、  
-自動的に広告のローテーション表示を開始します。
+When startAdLoop() called, and then GNAdView start to load ads.  
+And it automatically starts the rotation display of advertising.
 
-6. アクティビティ画面を非表示時に、広告のローテーション表示を停止します。
+6. When Activity screen is hidden, it stop the rotation display of advertising.  
     ```java
     adView.stopAdLoop();
     ```
 
-9. アクティビティ画面を終了時に、`GNAdView` のリソースを開放します。
+9. At the end of activity screen, it allows to use resources of `GNAdView`.  
     ```java
     adView.clearAdView();
     ```
 
-- GNAdSampleBanner の実装例：
+- Example GNAdSampleBanner implementation：
     ```java
 import jp.co.geniee.gnadsdk.common.GNAdLogger;
 import jp.co.geniee.gnadsdk.banner.GNAdView;
@@ -126,13 +126,13 @@ public class GNAdSampleBanner extends ActionBarActivity {
 }
     ```
 
-## 広告のサイズタイプの設定
+## Setting the size type of advertisement
 
-広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
-- バナー型広告 : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
-- アイコン型広告 : GNAdSize.W57H57、GNAdSize.W76H76
+You can be deployed as icon-based advertising or in-line advertising by the size type setting of ad inventory.  
+- Banner-based advertising : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
+- Icon-based advertising : GNAdSize.W57H57、GNAdSize.W76H76
 
-    |  GNAdSizeの定義       |  定義の意味               |
+    |  Definition GNAdSize   |   The meaning of definition   |
     |------------------------|--------------------------|
     GNAdSize.W320H50 | 320x50
     GNAdSize.W300H250 | 300x250
@@ -140,13 +140,13 @@ public class GNAdSampleBanner extends ActionBarActivity {
     GNAdSize.W57H57 | 57x57
     GNAdSize.W76H76 | 76x76
 
-## バナーローテーション(リフレッシュ)
+## Banner Ads Rotation (Refresh)
 
-管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
-設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
-リフレッシュを停止する場合、下記のいずれか方法で可能です。
-- 管理画面より、「Enable banner rotation」を無効に設定します。
-- `stopAdLoop`関数を呼び出します。
+From the management screen, you can set the display interval of banner rotation advertisement.  
+If you set, it automatically sees the change in ads interval specified number of seconds (30 to 120).  
+If you want to stop the refresh, it is possible with either the following methods.  
+ - From management screen, and disable the "Enable banner rotation".  
+ - Call the `stopAdLoop` function.
 
     ```java
     @Override
@@ -158,9 +158,10 @@ public class GNAdSampleBanner extends ActionBarActivity {
     }
     ```
 
-## `GNAdEventListener` インターフェース
+## `GNAdEventListener` Interface
 
-- `GNAdEventListener`のインターフェース関数実装し、広告処理サイクルイベントを受け取ります。
+- Implement interface function of `GNAdEventListener`,  
+  It will receive the advertisement processing cycle events.
 
     ```java
 public interface GNAdEventListener {
@@ -203,15 +204,18 @@ public interface GNAdEventListener {
 }
     ```
 
-### ランディングページの画面遷移の制御
+### Control of landing page screen transition
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNAdEventListener`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
 また、関数の戻り値によって、外部ブラウザの起動を制御します。  
-true を返した場合、アプリ側landingURL をリクエストする必要があります。  
-- false 外部ブラウザを起動します。
-- true 外部ブラウザを起動しません。
+true を返した場合、アプリ側landingURL をリクエストする必要があります。
+  
+・Landing page ad is started an external browser by default setting.  
+・Implement Callback function of `GNAdEventListener`,  
+  it is possible to start in App within browser by using URL of landing page.  
+・In addition, it control the start-up of an external browser by return value of the function.  
+・If it returns true, you need to request the application side landingURL.  
+  - false Start-up an external browser  
+  - true  Not start-up an external browser
 
     ```java
     @Override
@@ -220,9 +224,9 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
     }
     ```
 
-### 広告表示領域の変更とセンタリング
+### Change and the centering of advertising display area
 
-端末で広告の表示領域を変更、センタリングすることができます。
+You can centering, and change the advertising display area in devices.  
 - 例：320x50の広告をセンタリングします。(layout/activity_gnad_sample_banner.xml)
 
     ```java
