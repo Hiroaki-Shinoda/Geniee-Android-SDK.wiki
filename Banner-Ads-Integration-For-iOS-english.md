@@ -227,7 +227,7 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
 ### Change and the centering of advertising display area
 
 You can centering, and change the advertising display area in devices.  
-- 例：320x50の広告をセンタリングします。(layout/activity_gnad_sample_banner.xml)
+- Example：Set Ad of 320x50 in center. (layout/activity_gnad_sample_banner.xml)
 
     ```java
     <LinearLayout
@@ -240,19 +240,20 @@ You can centering, and change the advertising display area in devices.
     ```
 
 
-# 複数枠広告の同時取得の実装
-複数広告の同時取得は、以下の実装方法で実装します。
+# Implementation to get multiple AdZones at the same time  
+You implement in the following way, how to get more advertising at the same time.
 
-- 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
-- 最大１０枠の広告を同時取得できます。
-- 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
+- In the same time you get multiple AdZones, and initializes instance by specifying the APPID of multiple AdZones.  
+- You can simultaneously get 10 AdZones.  
+- Separate each APPID by a comma, please do not put a space between the APPID.
 
     ```java
     multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
-- 複数枠同時取得の広告重複除外には、管理画面で各枠の「バナーローテーションを使用するか」のチェックを外してください。
+- The duplication of advertising acquired at the same time in multiple AdZones,  
+please uncheck "whether to use banner rotation" of each AdZones in management screen.
 
-### クラスとインターフェース
+### Classes and interfaces
 Android 複数枠の広告同時取得には、下記クラスを使用します。
 - GNAdViewRequest 非同期で複数枠の広告を取得用クラス
 - GNAdView 表示する広告クラス
