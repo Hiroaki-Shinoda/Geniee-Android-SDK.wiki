@@ -353,19 +353,19 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 
 ### Rendering Ads  
 
-Render multiple ads it got
-- Advertising of rendering is done by specifying the ad size.
+Rendering of got multiple ads  
+- Do rendering ads after you specify ad size.
 
     ```java
     adLayout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     adView.showBannerWithSize(width, height);
     adView.startAdLoop();
     ```
-- width 広告の幅、管理画面で枠登録際に指定した広告の幅
-- height 広告の高さ、管理画面で枠登録際に指定した広告の高さ
+- Width :Ad's width, advertising of width that you specified when frame registered in the management screen  
+- Height advertising of height, height of the ad that you specified when frame registered in the management screen  
 
-広告表示領域を指定して行います。
-- 例：広告を300x100の領域でセンタリングします。(layout/ad_item.xml)
+Done by specifying the advertising display area.  
+- Example: centering in the area of 300x100 ads. (layout/ad_item.xml)
 
     ```java
     <LinearLayout
@@ -377,8 +377,8 @@ Render multiple ads it got
     </LinearLayout>
     ```
 
-レンダリング実装例
-- ArrayAdapter の実装例：
+Rendering implementation  
+- Example for ArrayAdapter implementation：
     ```java
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
@@ -413,30 +413,34 @@ Render multiple ads it got
                 adView.startAdLoop();
             }
         } else {
-            // GNAdView 以外セルの表示処理
+            // Display processing of the cell than GNAdView.
         }
         return convertView;
     }
     ```
 
-### 広告のインプレッション報告
+### Ad impressions Report
 
-インプレッションの発生タイミング
-- 広告のレンダリング共に、自動的にインプレッションが発生して報告されます。
-- インプレッション報告済みの広告に対して、再度報告ができません。
-- 新しい広告表示には、広告を再取得（或いは、リフレッシュ）必要です。
+Impression of generation timing  
+- The advertising of rendering both, will be reported automatically impression is generated.  
+- For impressions already been reported of advertising, it can not be reported again.  
+- New advertising display, re-acquire the advertisement (or refresh) is required.  
 
-### 広告のクリックトラッキング
+### Ad click tracking
 
-- 広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
-- 広告クリックされた回数を自動的にカウントされます。
+- When Ad is clicked, to start the landing page of advertising in an external browser.  
+- Automatically counts number of times the ad click.
 
-### ランディングページの画面遷移の制御
+### Control of the landing page screen transition
 
 広告のランディングページは、デフォルトで外部ブラウザで起動します。  
 `GNAdViewRequestListener`のコールバック関数実装し、  
 ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
-また、関数の戻り値によって、外部ブラウザの起動を制御します。  
+また、関数の戻り値によって、外部ブラウザの起動を制御します。
+Landing page of the ad, to start an external browser by default.
+`Callback function implementation of GNAdViewRequestListener`,
+With the URL of the landing page it is possible to start in-app browser.
+In addition, by the return value of the function, to control the start-up of an external browser.  
 true を返した場合、アプリ側landingURL をリクエストする必要があります。  
 - false 外部ブラウザを起動します。
 - true 外部ブラウザを起動しません。
