@@ -313,7 +313,7 @@ The number of elements in the array `adViews`:
      - When one `GNAdViewRequest` initialization, if you specify one APP_ID
      - When multiplex `GNAdViewRequest` initialization, if you specify multiple APP_ID
 
-- ListActivity の実装例：
+- Example for implement ListActivity：
     ```java
 import jp.co.geniee.gnadsdk.banner.GNAdView;
 import jp.co.geniee.gnadsdk.banner.GNAdViewRequest;
@@ -351,10 +351,10 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 }
     ```
 
-### 広告のレンダリング
+### Rendering Ads  
 
-取得した複数広告のレンダリング
-- 広告のレンダリングは、広告サイズを指定して行います。
+Render multiple ads it got
+- Advertising of rendering is done by specifying the ad size.
 
     ```java
     adLayout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
