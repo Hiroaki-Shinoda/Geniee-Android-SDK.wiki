@@ -205,9 +205,6 @@ public interface GNAdEventListener {
     ```
 
 ### Control of landing page screen transition
-
-また、関数の戻り値によって、外部ブラウザの起動を制御します。  
-true を返した場合、アプリ側landingURL をリクエストする必要があります。
   
 ・Landing page ad is started an external browser by default setting.  
 ・Implement Callback function of `GNAdEventListener`,  
@@ -253,15 +250,16 @@ You implement in the following way, how to get more advertising at the same time
 - The duplication of advertising acquired at the same time in multiple AdZones,  
 please uncheck "whether to use banner rotation" of each AdZones in management screen.
 
-### Classes and interfaces
-Android 複数枠の広告同時取得には、下記クラスを使用します。
-- GNAdViewRequest 非同期で複数枠の広告を取得用クラス
-- GNAdView 表示する広告クラス
-- GNAdViewRequestListener 広告のロード結果を受け取る用インターフェース
+### Classes and interfaces  
+To at the same time get ads to be delivered to Android multiple AdZones, use the following class.
 
-### 複数枠の広告の取得
+- GNAdViewRequest   Class to get multiple AdsZones of ads in asynchronous  
+- GNAdView   Advertising class that displays  
+- GNAdViewRequestListener   Use interface to receive results of advertising load
 
-1. `GNAdViewRequest`と`GNAdView`をインポートします。
+### Get ads multiple AdsZones have
+
+1. Import `GNAdViewRequest` and `GNAdView`  
     ```java
     import jp.co.geniee.gnadsdk.banner.GNAdView;
     import jp.co.geniee.gnadsdk.banner.GNAdViewRequest;
@@ -269,49 +267,51 @@ Android 複数枠の広告同時取得には、下記クラスを使用します
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNAdViewRequestListener`インターフェースを実装します。
+2. Implement interface of `GNAdViewRequestListener`  
     ```java
     public class MultipleBannerSampleActivity extends ListActivity implements GNAdViewRequestListener {
     }
     ```
 
-3. `GNAdViewRequest`の変数を宣言します。
+3. Declare a variable of `GNAdViewRequest`  
     ```java
     GNAdViewRequest multiAdViewRequest;
     ```
 
-4. `GNAdViewRequest` のインスタンスを初期化します。
+4. Initializes an instance of `GNAdViewRequest`  
     ```java
     multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
-    thisパラメータは、アプリのContextを設定します。
+    thisParameter sets the Context of App.
 
-5. `GNAdViewRequestListener`のlistenerを設定します。  
-複数広告ロードイベントの結果は、listener経由で通知されます。  
-`GNAdViewRequestListener`インターフェースを実装したインスタンス変数を設定します。
+5. Set `GNAdViewRequestListener` listener  
+The results of multiple ads load event, you will be notified via listener.  
+You set a instance variable `GNAdViewRequestListener` interface was implemented.  
+
     ```java
     multiAdViewRequest.setAdListener(this);
     ```
 
-6. 複数広告をロードします。
+6. Load multiple ads  
     ```java
     multiAdViewRequest.loadAds(this);
     ```
-    thisパラメータは、アプリのContextを設定します。
+    thisParameter sets Context of App.
 
-7. `GNAdViewRequestListener`インターフェースの実装  
-`GNAdViewRequestListener`のコールバック関数実装し、  
-広告のロードイベントの結果を受け取ります。
+7. Implement `GNAdViewRequestListener` interface  
+Implement Callback function of `GNAdViewRequestListener`,  
+and it receieve results Ads load event.  
     ```java
     public abstract void onGNAdViewsLoaded(GNAdView[] adViews);
     public abstract void onGNAdViewsFailedToLoad();
     public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
     ```
-受信した広告`GNAdView`は、配列の`adViews`引数で渡されます。  
-複数広告の振り分け処理には、`GNAdView`の`getAppId()`情報で行います。  
-配列`adViews`の要素数：  
-    - 1個　`GNAdViewRequest` 初期化時、APP_IDを１つ指定した場合
-    - 複数個　`GNAdViewRequest` 初期化時、APP_IDを複数指定した場合
+
+Received advertisement `GNAdView` is passed in ` adViews` argument of array.  
+The distribution processing of multiple ads use `getAppId ()` information of `GNAdView`.  
+The number of elements in the array `adViews`:
+     - When one `GNAdViewRequest` initialization, if you specify one APP_ID
+     - When multiplex `GNAdViewRequest` initialization, if you specify multiple APP_ID
 
 - ListActivity の実装例：
     ```java
