@@ -15,7 +15,7 @@ Android インタースティシャル広告配信には、下記クラスを使
 
 ## インタースティシャル広告の初期化
 
-1. `GNInterstitial`ををインポートします。
+1. `GNInterstitial`をインポートします。
     ```java
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial;
     import jp.co.geniee.gnadsdk.interstitial.GNInterstitial.GNInterstitialListener;
