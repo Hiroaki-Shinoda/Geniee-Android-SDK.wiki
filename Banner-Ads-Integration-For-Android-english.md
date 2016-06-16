@@ -433,17 +433,17 @@ Impression of generation timing
 
 ### Control of the landing page screen transition
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNAdViewRequestListener`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
-また、関数の戻り値によって、外部ブラウザの起動を制御します。
+Landing page of ad will start by default in external browser.  
+When you implement a callback function of `GNAdViewRequestListener`, it is possible to start in App within the browser using URL of landing page.  
+Also by the return value of the function, to control the start-up of an external browser.  
 Landing page of the ad, to start an external browser by default.
+
 `Callback function implementation of GNAdViewRequestListener`,
 With the URL of the landing page it is possible to start in-app browser.
 In addition, by the return value of the function, to control the start-up of an external browser.  
-true を返した場合、アプリ側landingURL をリクエストする必要があります。  
-- false 外部ブラウザを起動します。
-- true 外部ブラウザを起動しません。
+If it returns true, you need to request application side landingURL.  
+- Start the false external browser.  
+- Do not start the true external browser.  
 
     ```java
     @Override
@@ -452,12 +452,12 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
     }
     ```
 
-### 複数広告の同時再取得
+### To re-acquire multiple ads at the same time
 
-- 新しい広告表示には、広告を再取得必要です。
+- New ad to be displayed, you will need to re-acquire ad.
 
     ```java
     multiAdViewRequest.loadAds(this);
     ```
-    thisパラメータは、アプリのContextを設定します。
+    thisParameter sets the Context of App.
 
