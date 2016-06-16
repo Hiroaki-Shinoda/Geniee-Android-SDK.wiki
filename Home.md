@@ -30,10 +30,10 @@
   - [[The Introduction of Advertising SDK|The Introduction of Advertising SDK-english]]
 
 #### Ads SDK Integration
-  - [[Banner Ads|Banner-Ads-Integration-For-iOS-english]]
-  - [[Interstitial Ads|Interstitial-Ads-Integration-For-iOS-english]]
-  - [[Video Ads|Video-Ads-Integration-For-iOS-english]]
-  - [[Native Ads|Native-Ads-Integration-For-iOS-english]]
+  - [[Banner Ads|Banner-Ads-Integration-For-Android-english]]
+  - [[Interstitial Ads|Interstitial-Ads-Integration-For-Android-english]]
+  - [[Video Ads|Video-Ads-Integration-For-Android-english]]
+  - [[Native Ads|Native-Ads-Integration-For-Android-english]]
 
 #### Start Guide
   - [[How to get App ID|Get-AppID-english]]
