@@ -138,36 +138,36 @@ When you are ready to display interstitial ads, you must check whether the ready
 
 ## Update of interstitial ads
 
-新しいインタースティシャル広告の表示には、広告を再度ロードしてから表示する必要があります。
+Display of new interstitial ad, you will need to display to load ad again.
 
-## GNInterstitialListener インターフェース
+## GNInterstitialListener interface
 
-- `GNInterstitialListener`のコールバック関数実装し、広告ロードイベントを受け取ります。
+- Implement CallBack function of `GNInterstitialListener`, you will receive ad load event.
 
     ```java
     public static abstract interface GNInterstitialListener
     {
-        // 広告データの読み込みが完了した時に送られます。
+        // It will be sent when reading of the advertising data has been completed.  
         public abstract void onReceiveSetting();
         
-        // ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+        // It will be sent to when that failed to read ad in the cause such as a network error.  
         public abstract void onFailedToReceiveSetting();
     }
     ```
 
-## GNInterstitialDialogListener インターフェース
+## GNInterstitialDialogListener interface
 
-- `GNInterstitialDialogListener`のコールバック関数実装し、広告クリックイベントを受け取ります。
+- Implement CallBack function of `GNInterstitialDialogListener`, you will receive ad click event.
 
     ```java
     public static abstract interface GNInterstitialDialogListener
     {
-        // インタースティシャル広告画面が閉じられる直後に送られます。
+        // It will be sent immediately after the interstitial ad screen is closed.  
         public abstract void onClose();
         
-        // 管理画面より、広告画面に設置したボタンがタップされ、
-        // インタースティシャル広告画面が閉じられる直後に送られます。
-        // タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
+        // From the management screen, buttons that were installed in the advertising screen is tapped,  
+        // It will be sent immediately after the interstitial ad screen is closed.  
+        // Number of buttons that have been tapped, you will be notified by `nButtonIndex` parameter.  
         public abstract void onButtonClick(int nButtonIndex);
     }
     ```
