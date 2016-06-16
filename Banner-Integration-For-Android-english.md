@@ -237,24 +237,26 @@ You can do centering change the advertising display area in devices.
 # Implementation to simultaneously acquire multiple AdZones advertising  
 Simultaneous acquisition of multiple ads, and implemented in the following mounting method.
 
-- In order to obtain multiple AdZones of advertising at the same time, to initialize the instance by specifying the APPID of multiple AdZones.  
+- In order to obtain multiple AdZones of advertising at the same time,  
+to initialize the instance by specifying the APPID of multiple AdZones.  
 - You can simultaneously acquire up to 10 AdZones of ads.  
 - Separate each APPID by a comma, please do not put a space between the APPID.  
 
     ```java
     multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
-- 複数枠同時取得の広告重複除外には、管理画面で各枠の「バナーローテーションを使用するか」のチェックを外してください。
+- If you want to exclude ads duplicate when you get multiple AdsZones of advertising at the same time,  
+  please uncheck "whether to use banner rotation" each AdZones in the management screen.
 
-### クラスとインターフェース
-Android 複数枠の広告同時取得には、下記クラスを使用します。
-- GNAdViewRequest 非同期で複数枠の広告を取得用クラス
-- GNAdView 表示する広告クラス
-- GNAdViewRequestListener 広告のロード結果を受け取る用インターフェース
+### Class and protocol  
+To get the multiple AdZones of Android advertising at the same time, use the following class.  
+- GNAdViewRequest → Acquisition class multiple AdZones of ads in asynchronous  
+- GNAdView → Advertising class displays  
+- GNAdViewRequestListener → Use protocol to receive the advertising load results  
 
-### 複数枠の広告の取得
+### Get Multiple AdZones of Ads
 
-1. `GNAdViewRequest`と`GNAdView`をインポートします。
+1. Import `GNAdViewRequest` and `GNAdView`
     ```java
     import jp.co.geniee.gnadsdk.banner.GNAdView;
     import jp.co.geniee.gnadsdk.banner.GNAdViewRequest;
@@ -262,51 +264,50 @@ Android 複数枠の広告同時取得には、下記クラスを使用します
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNAdViewRequestListener`インターフェースを実装します。
+2. Implement `GNAdViewRequestListener` interface
     ```java
     public class MultipleBannerSampleActivity extends ListActivity implements GNAdViewRequestListener {
     }
     ```
 
-3. `GNAdViewRequest`の変数を宣言します。
+3. Declare the variable of `GNAdViewRequest`
     ```java
     GNAdViewRequest multiAdViewRequest;
     ```
 
-4. `GNAdViewRequest` のインスタンスを初期化します。
+4. Initializes the instance of `GNAdViewRequest`
     ```java
     multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
-    thisパラメータは、アプリのContextを設定します。
+    thisParameter sets Context of App.
 
-5. `GNAdViewRequestListener`のlistenerを設定します。  
-複数広告ロードイベントの結果は、listener経由で通知されます。  
-`GNAdViewRequestListener`インターフェースを実装したインスタンス変数を設定します。
+5. Set listener of `GNAdViewRequestListener`  
+The results of multiple ads load event, you will be notified via the listener.  
+Set the instance variable implements `GNAdViewRequestListener` interface.
     ```java
     multiAdViewRequest.setAdListener(this);
     ```
 
-6. 複数広告をロードします。
+6. Load the acquisition of multiple ads
     ```java
     multiAdViewRequest.loadAds(this);
     ```
-    thisパラメータは、アプリのContextを設定します。
+    thisParameter sets Context of App.
 
-7. `GNAdViewRequestListener`インターフェースの実装  
-`GNAdViewRequestListener`のコールバック関数実装し、  
-広告のロードイベントの結果を受け取ります。
+7. Implementation of `GNAdViewRequestListener` interface  
+Implement CallBack function of `GNAdViewRequestListener`, you will receive the results of ad load event. 
     ```java
     public abstract void onGNAdViewsLoaded(GNAdView[] adViews);
     public abstract void onGNAdViewsFailedToLoad();
     public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
     ```
-受信した広告`GNAdView`は、配列の`adViews`引数で渡されます。  
-複数広告の振り分け処理には、`GNAdView`の`getAppId()`情報で行います。  
-配列`adViews`の要素数：  
-    - 1個　`GNAdViewRequest` 初期化時、APP_IDを１つ指定した場合
-    - 複数個　`GNAdViewRequest` 初期化時、APP_IDを複数指定した場合
+Received Advertisement `GNAdView` is passed in `adViews` argument of the array.  
+The distribution processing of multiple Ads, done in `getAppId()` information of `GNAdView`.  
+The number of elements in array `adViews`：  
+    - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID  
+    - In case of multi `GNAdViewRequest`,when you initialize, specify multi App_ID
 
-- ListActivity の実装例：
+- Example implementation of ListActivity：
     ```java
 import jp.co.geniee.gnadsdk.banner.GNAdView;
 import jp.co.geniee.gnadsdk.banner.GNAdViewRequest;
@@ -344,21 +345,21 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 }
     ```
 
-### 広告のレンダリング
+### Render Advertisements
 
-取得した複数広告のレンダリング
-- 広告のレンダリングは、広告サイズを指定して行います。
+Render acquired multiple ads  
+- In order to Ad Rendering, it must be specifying display ad size.
 
     ```java
     adLayout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     adView.showBannerWithSize(width, height);
     adView.startAdLoop();
     ```
-- width 広告の幅、管理画面で枠登録際に指定した広告の幅
-- height 広告の高さ、管理画面で枠登録際に指定した広告の高さ
+- width  → Advertising of width, advertising of width that you specified when you registered AdZone on the management screen  
+- height → Advertising of height, height of the ad that you specified when you registered AdZone on the management screen
 
-広告表示領域を指定して行います。
-- 例：広告を300x100の領域でセンタリングします。(layout/ad_item.xml)
+Done by specifying the advertising display area.  
+- Example：Centering ads at 300x100 area. (layout/ad_item.xml)
 
     ```java
     <LinearLayout
@@ -370,8 +371,8 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
     </LinearLayout>
     ```
 
-レンダリング実装例
-- ArrayAdapter の実装例：
+Example Rendering implementation  
+- Example implementation of ArrayAdapter：
     ```java
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
@@ -406,33 +407,33 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
                 adView.startAdLoop();
             }
         } else {
-            // GNAdView 以外セルの表示処理
+            // Display processing of the cell than GNAdView
         }
         return convertView;
     }
     ```
 
-### 広告のインプレッション報告
+### Ad impressions report
 
-インプレッションの発生タイミング
-- 広告のレンダリング共に、自動的にインプレッションが発生して報告されます。
-- インプレッション報告済みの広告に対して、再度報告ができません。
-- 新しい広告表示には、広告を再取得（或いは、リフレッシュ）必要です。
+Impression of generation timing  
+- Advertising of rendering both, will be reported automatically impression is generated.  
+- For impressions already been reported of advertising, it can not be reported again.  
+- New advertising display, re-acquire the advertisement (or refresh) is required.  
 
-### 広告のクリックトラッキング
+### Ad click tracking
 
-- 広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
-- 広告クリックされた回数を自動的にカウントされます。
+- When Ads is clicked, to start the landing page of advertising in an external browser.  
+- Automatically counts the number of times the ad click.  
 
-### ランディングページの画面遷移の制御
+### Control of screen transition of the landing page
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNAdViewRequestListener`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
-また、関数の戻り値によって、外部ブラウザの起動を制御します。  
-true を返した場合、アプリ側landingURL をリクエストする必要があります。  
-- false 外部ブラウザを起動します。
-- true 外部ブラウザを起動しません。
+Landing page of the ad, start an external browser by default.  
+CallBack function implementation of `GNAdViewRequestListener`,  
+it is possible to start in-app browser with the URL of the landing page.  
+In addition, by the return value of the function, and control that you do not launch an external browser.  
+If it returns true, you need to request the application side landingURL.  
+- YES → Start the external browser  
+- NO  → Don't start the external browser
 
     ```java
     @Override
@@ -441,12 +442,12 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
     }
     ```
 
-### 複数広告の同時再取得
+### Simultaneous re-acquisition of multiple ads
 
-- 新しい広告表示には、広告を再取得必要です。
+- The new ad, you must re-acquire ad.
 
     ```java
     multiAdViewRequest.loadAds(this);
     ```
-    thisパラメータは、アプリのContextを設定します。
+    thisParameter sets Context of App.
 
