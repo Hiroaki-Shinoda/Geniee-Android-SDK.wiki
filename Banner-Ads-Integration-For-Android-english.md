@@ -242,13 +242,13 @@ You implement in the following way, how to get more advertising at the same time
 
 - In the same time you get multiple AdZones, and initializes instance by specifying the APPID of multiple AdZones.  
 - You can simultaneously get 10 AdZones.  
-- Separate each APPID by a comma, please do not put a space between the APPID.
+- Separate each APPID by a comma, please do not put a space between the APPID.  
 
     ```java
     multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
 - The duplication of advertising acquired at the same time in multiple AdZones,  
-please uncheck "whether to use banner rotation" of each AdZones in management screen.
+please uncheck "whether to use banner rotation" of each AdZones in management screen.  
 
 ### Classes and interfaces  
 To at the same time get ads to be delivered to Android multiple AdZones, use the following class.
@@ -309,9 +309,9 @@ and it receieve results Ads load event.
 
 Received advertisement `GNAdView` is passed in ` adViews` argument of array.  
 The distribution processing of multiple ads use `getAppId ()` information of `GNAdView`.  
-The number of elements in the array `adViews`:
-     - When one `GNAdViewRequest` initialization, if you specify one APP_ID
-     - When multiplex `GNAdViewRequest` initialization, if you specify multiple APP_ID
+The number of elements in the array `adViews`:  
+     - When one `GNAdViewRequest` initialization, if you specify one APP_ID  
+     - When multiplex `GNAdViewRequest` initialization, if you specify multiple APP_ID  
 
 - Example for implement ListActivity：
     ```java
@@ -429,17 +429,18 @@ Impression of generation timing
 ### Ad click tracking
 
 - When Ad is clicked, to start the landing page of advertising in an external browser.  
-- Automatically counts number of times the ad click.
+- Automatically counts number of times the ad click.  
 
 ### Control of the landing page screen transition
 
 Landing page of ad will start by default in external browser.  
-When you implement a callback function of `GNAdViewRequestListener`, it is possible to start in App within the browser using URL of landing page.  
+When you implement a callback function of `GNAdViewRequestListener`,  
+it is possible to start in App within the browser using URL of landing page.  
 Also by the return value of the function, to control the start-up of an external browser.  
-Landing page of the ad, to start an external browser by default.
+Landing page of the ad, to start an external browser by default.  
 
-`Callback function implementation of GNAdViewRequestListener`,
-With the URL of the landing page it is possible to start in-app browser.
+Callback function implementation of `GNAdViewRequestListener`,  
+With the URL of the landing page it is possible to start in-app browser.  
 In addition, by the return value of the function, to control the start-up of an external browser.  
 If it returns true, you need to request application side landingURL.  
 - Start the false external browser.  
@@ -459,5 +460,5 @@ If it returns true, you need to request application side landingURL.
     ```java
     multiAdViewRequest.loadAds(this);
     ```
-    thisParameter sets the Context of App.
+    thisParameter sets Context of App.
 
