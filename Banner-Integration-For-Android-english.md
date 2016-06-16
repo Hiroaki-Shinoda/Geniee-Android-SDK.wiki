@@ -1,4 +1,4 @@
-## Android バナー広告の実装
+## Android Implementation of banner ads
 
 Banner ads are placed at the bottom or the top of the application screen.  
 It can be deployed as an in-line advertising or icon-based advertising by size setting of AdZone.
@@ -23,17 +23,17 @@ To delivery Android banner ads, you have to use the following class.
     import jp.co.geniee.gnadsdk.banner.GNTouchType;
     ```
 
-2. `GNAdView`の変数を宣言します。
+2. Declare the variable of `GNAdView`
     ```java
     GNAdView adView;
     ```
 
-3. `GNAdView` のインスタンスを初期化します。
-    - 初期化 API
+3. Initializes the instance of `GNAdView`  
+    - API Initialized
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
-    - 初期化 API の使用例
+    - Example for API Initialized
     ```java
     adView = new GNAdView(
             this,
@@ -42,35 +42,35 @@ To delivery Android banner ads, you have to use the following class.
     );
     adView.setAppId("YOUR_SSP_APP_ID");
     ```
-contextパラメータは、アプリのContextを設定します。  
-adSizeパラメータは、広告のサイズタイプを設定します。  
-touchTypeパラメータは、広告のタブタイプを設定します。  
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+contextParameter sets the Context of App.  
+adSizeParameter sets the size type of advertising.  
+touchTypeParameter sets the tab type of advertising.  
+YOUR_SSP_APP_ID sets management ID of AdsZones in Geniee.  
 
-4. 広告を画面に追加します。
+4. Add Ads to Screen
     ```java
     final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
     layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     ```
 
-5. アクティビティ画面を表示時に、広告をロード、表示します。  
+5. When it is displayed the activity screen, load ads, and display ads.
     ```java
     adView.startAdLoop();
     ```
-startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、  
-自動的に広告のローテーション表示を開始します。
+Calling "startAdLoop ()", GNAdView starts to load ads,  
+to start automatically rotation display of ads.
 
-6. アクティビティ画面を非表示時に、広告のローテーション表示を停止します。
+6. When the activity screen was hidden, to stop the rotation of display ads.
     ```java
     adView.stopAdLoop();
     ```
 
-9. アクティビティ画面を終了時に、`GNAdView` のリソースを開放します。
+9. At the end of activity screen, and then free the resources of `GNAdView`.
     ```java
     adView.clearAdView();
     ```
 
-- GNAdSampleBanner の実装例：
+- Example implementation of GNAdSampleBanner：
     ```java
 import jp.co.geniee.gnadsdk.common.GNAdLogger;
 import jp.co.geniee.gnadsdk.banner.GNAdView;
@@ -125,13 +125,13 @@ public class GNAdSampleBanner extends ActionBarActivity {
 }
     ```
 
-## 広告のサイズタイプの設定
+## Setting the size type of advertisement
 
-広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
-- バナー型広告 : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
-- アイコン型広告 : GNAdSize.W57H57、GNAdSize.W76H76
+It can be deployed as icon-based advertising or in-line advertising by the size type setting of AdZone.  
+- Banner-based advertising : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100  
+- Icon-based advertising   : GNAdSize.W57H57、GNAdSize.W76H76
 
-    |  GNAdSizeの定義       |  定義の意味               |
+    |  The definition of GNAdSize  |  The meaning of definition  |
     |------------------------|--------------------------|
     GNAdSize.W320H50 | 320x50
     GNAdSize.W300H250 | 300x250
@@ -139,13 +139,13 @@ public class GNAdSampleBanner extends ActionBarActivity {
     GNAdSize.W57H57 | 57x57
     GNAdSize.W76H76 | 76x76
 
-## バナーローテーション(リフレッシュ)
+## Banner rotation (Refresh)
 
-管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
-設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
-リフレッシュを停止する場合、下記のいずれか方法で可能です。
-- 管理画面より、「Enable banner rotation」を無効に設定します。
-- `stopAdLoop`関数を呼び出します。
+From the management screen, you can set the banner rotation (refresh).  
+If you set, automatically refreshed with ads interval specified number of seconds (30 to 120).  
+If you want to stop the refresh, it is possible with either the following methods.  
+- From the management screen, and disable "Enable banner rotation".  
+- Call `stopAdLoop` function.  
 
     ```java
     @Override
@@ -157,10 +157,9 @@ public class GNAdSampleBanner extends ActionBarActivity {
     }
     ```
 
-## `GNAdEventListener` インターフェース
+## `GNAdEventListener` interface
 
-- `GNAdEventListener`のインターフェース関数実装し、広告処理サイクルイベントを受け取ります。
-
+- Implement Interface function of `GNAdEventListener`, you will receive the advertisement processing cycle events.
     ```java
 public interface GNAdEventListener {
 
@@ -202,15 +201,15 @@ public interface GNAdEventListener {
 }
     ```
 
-### ランディングページの画面遷移の制御
+### Control of screen transition of the landing page
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNAdEventListener`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
-また、関数の戻り値によって、外部ブラウザの起動を制御します。  
-true を返した場合、アプリ側landingURL をリクエストする必要があります。  
-- false 外部ブラウザを起動します。
-- true 外部ブラウザを起動しません。
+Landing page of the ad, to start an external browser by default.  
+CallBack function implementation of `GNAdEventListener`,  
+it is possible to start in-app browser with URL of the landing page.  
+In addition, by the return value of function, and control that you do not launch an external browser.  
+If it returns true, you need to request the application side landingURL.  
+- YES → Start external browser.  
+- NO  → Don't start external browser.
 
     ```java
     @Override
@@ -219,10 +218,10 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
     }
     ```
 
-### 広告表示領域の変更とセンタリング
+### Change of advertising display area and centering
 
-端末で広告の表示領域を変更、センタリングすることができます。
-- 例：320x50の広告をセンタリングします。(layout/activity_gnad_sample_banner.xml)
+You can do centering change the advertising display area in devices.  
+- Example：Centering 320x50 ad. (layout/activity_gnad_sample_banner.xml)
 
     ```java
     <LinearLayout
@@ -235,12 +234,12 @@ true を返した場合、アプリ側landingURL をリクエストする必要�
     ```
 
 
-# 複数枠広告の同時取得の実装
-複数広告の同時取得は、以下の実装方法で実装します。
+# Implementation to simultaneously acquire multiple AdZones advertising  
+Simultaneous acquisition of multiple ads, and implemented in the following mounting method.
 
-- 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
-- 最大１０枠の広告を同時取得できます。
-- 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
+- In order to obtain multiple AdZones of advertising at the same time, to initialize the instance by specifying the APPID of multiple AdZones.  
+- You can simultaneously acquire up to 10 AdZones of ads.  
+- Separate each APPID by a comma, please do not put a space between the APPID.  
 
     ```java
     multiAdViewRequest = new GNAdViewRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
