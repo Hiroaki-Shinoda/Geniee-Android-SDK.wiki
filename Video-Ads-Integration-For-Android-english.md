@@ -1,62 +1,64 @@
-## 動画広告の実装
+## Implementation of Video Ads
 
-動画広告は、インタースティシャル広告と同様、全画面型広告、アプリの起動、動画のプレロール、ゲームのレベル読み込みなど、アプリの画面切り替え時に表示されます。
+Video ads are as well as interstitial ads, full-screen advertising,  
+start-up of the application, video of pre-roll, such as level reading of the game,  
+will be displayed at the time of screen switching apps.  
 
-## 実装準備
-動画広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
+## Ready for Implementation  
+Implementation preparation of video ads following Start guide,  
+it is necessary to install a Geniee SDK to the project.  
+[Start Guide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとインタフェース
-Android 動画広告配信には、下記クラスを使用します。
-- GNAdVideo 非同期で動画広告を取得、表示用クラス
-- GNAdVideoListener 広告ロードとクリックベント処理用インタフェース
+## Class and Interface  
+Android video ad delivery use this following class.  
+- GNAdVideo   Asynchronous retrieve the video ads, the class for display  
+- GNAdVideoListener   Interstitial cycle event processing protocol  
 
-## 動画広告の初期化
+## Initialization of video ads
 
-1. `GNAdVideo`ををインポートします。
+1. Import `GNAdVideo`
     ```java
     import jp.co.geniee.gnadsdk.video.GNAdVideo;
     import jp.co.geniee.gnadsdk.video.GNAdVideo.GNAdVideoListener;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNAdVideoListener`インタフェースを実装します。
+2. Implement `GNAdVideoListener` interface
     ```java
     public class GNAdSampleVideo extends Activity implements GNAdVideoListener
     {
     }
     ```
 
-3. `GNAdVideo`の変数を宣言します。
+3. Declare `GNAdVideo` of the variable  
     ```java
     GNAdVideo videoAd = null;
     ```
 
-4. `GNAdVideo` のインスタンスを初期化します。
-  - 初期化 API
+4. Initialize the instance of `GNAdVideo`  
+  - API Initialized
   
     ```java
     public GNAdVideo(Context context, int appid)
     ```
-  - 初期化 API の使用例
+  - Example for using API Initialized
   
     ```java
     videoAd = new GNAdVideo(this, YOUR_SSP_APP_ID_FOR_VIDEO);
     ```
     
-    - thisパラメータは、アプリのContextを設定します。
-    - YOUR_SSP_APP_ID_FOR_VIDEOは、Geniee内での枠の管理IDを設定します。
+    - thisParameter sets Context of App.  
+    - YOUR_SSP_APP_ID_FOR_VIDEO sets management ID of AdsZone in Geniee.  
 
-5. `GNAdVideoListener`インタフェースの実装クラスを設定します。
+5. Set the implementation class of `GNAdVideoListener` interface  
 
-  広告ロードとクリックイベントのは、インタフェースの実装クラス経由で通知されます。  
-  `GNAdVideoListener`インタフェースの実装した変数を設定します。
+  Ad load and click events, you will be notified via the implementation class of interface.  
+  Set the implementation class of `GNAdVideoListener` interface  
     ```java
     videoAd.setListener(this);
     ```
 
-- GNAdSampleVideo の実装例：
+- Example for GNAdSampleVideo implementation：
     ```java
     import jp.co.geniee.gnadsdk.video.GNAdVideo;
     import jp.co.geniee.gnadsdk.video.GNAdVideo.GNAdVideoListener;
@@ -84,75 +86,74 @@ Android 動画広告配信には、下記クラスを使用します。
     }
     ```
 
-## 動画広告のロード
+## Load Video Ads
 
-動画広告表示用タグを Ad サーバからロードします。  
-GNAdVideo は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
-- ロード成功場合、GNAdVideoListener`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
-- ロード失敗場合、GNAdVideoListener`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
-  - ロード API
+Load video ads display for the tag from Ad server.  
+GNAdVideo is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
+- If it success to load, it will be notified by GNAdVideoListener`onGNAdVideoReceiveSetting` callback function of delegate.  
+- If it fail to load, it will be notified by GNAdVideoListener`onGNAdVideoFailedToReceiveSetting` callback function of delegate.  
+  - Load API
   
     ```java
     public void load(Activity activity)
     ```
-  - ロード API の使用例
+  - Example for using load API  
   
     ```java
     videoAd.load(this);
     ```
-    - パラメータ`this`：カレント画面のActivityの変数
+    - Parameter`this`：Current screen of Activity variable
 
-## 動画広告の表示
+## Display Video Ads
 
-動画広告を表示する準備ができたら、表示する前に準備できているかどうかを確認します。
-- 次の例では、画面遷移時に動画広告を表示します。
-  - 表示 API
+When you are ready to display video ads, you must see if you are ready before displaying.  
+- In the following example, to display video ads at the time of the screen transition.  
+  - Display API
   
     ```java
     public boolean isReady()
     public boolean show(Activity activity)
     ```
-  - 表示 API の使用例
+  - Example for using display
     ```java
     if (videoAd.isReady()) {
         videoAd.show(this);
     }
     ```
 
-    - パラメータ`this`：カレント画面のActivityの変数
+    - Parameter`this`：Current screen of Activity variable
 
-## 動画広告の更新
+## Update Video Ads  
+Display of new video ad, you will need to display to re-load ads.
 
-新しい動画広告の表示には、広告を再度ロードしてから表示する必要があります。
+## Set Alternative Interstitial Ads
 
-## 代替インタースティシャル広告の設定
-
-- 動画広告の在庫がない、取得失敗時、代替インタースティシャル広告を表示できます。  
-- 代替インタースティシャル広告の設定には、インタースティシャル広告枠の管理IDを設定します。
+- Video ad when there is no stock or acquisition failure, you can display alternative interstitial ads.  
+- Setting of alternative interstitial ads, set management ID of interstitial AdZone.  
 
     ```java
     videoAd.setAlternativeInterstitialAppID(YOUR_SSP_APP_ID_FOR_INTERSTITIAL);
     ```
 
-## GNAdVideoListener インターフェース
+## GNAdVideoListener Interface
 
-- `GNAdVideoListener`のコールバック関数実装し、広告ロードとクリックイベントを受け取ります。
+- Implement CallBack function of `GNAdVideoListener`, you will receive advertisement processing cycle events.  
 
     ```java
     public static abstract interface GNAdVideoListener
     {
-        // 広告データの読み込みが完了した時に送られます。
+        // It will be sent when the reading of advertising data has been completed.
         public abstract void onGNAdVideoReceiveSetting();
         
-        // ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+        // It will be sent to when that failed to read Ad in the cause such as a network error.
         public abstract void onGNAdVideoFailedToReceiveSetting();
         
-        // 動画広告画面が閉じられる直後に送られます。
+        // Video ad screen will be sent immediately after that is closed.
         public abstract void onGNAdVideoClose();
-        
-        // 管理画面より、代替インタースティシャル広告画面に設置したボタンがタップされ、
-        // インタースティシャル広告画面が閉じられる直後に送られます。
-        // タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
+
+        /// From the management screen, buttons were installed in advertising screen will be tapped.
+        /// Alternate interstitial advertising screen will be sent immediately after that is closed.
+        /// Number of buttons have been tapped, you will be notified by `nButtonIndex` parameters.        
         public abstract void onGNAdVideoButtonClick(int nButtonIndex);
     }
     ```
