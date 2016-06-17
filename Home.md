@@ -35,28 +35,16 @@
   - [[Video Ads|Video-Ads-Integration-For-Android-english]]
   - [[Native Ads|Native-Ads-Integration-For-Android-english]]
 
-#### Start Guide
-  - [[How to get App ID|Get-AppID-english]]
-  - [[Install Advertising SDK|Install-iOS-SDK-english]]
-  - [[Setting-iOS9-ATS|Setting-iOS9-ATS-english]]
+### Third-party SDK of Ad delivery
+  - [[Geniee ad delivery via AdMob SDK|Admob-Adapter-Integration-For-Android-english]]
+  - [[Admob ad delivery via Geniee SDK|Geniee-Mediation-Integration-For-Android-AdMob-english]]
 
-#### Implementation of Advertising SDK
-  - [[Banner Ads|Banner-Integration-For-iOS-english]]
-  - [[Interstitial Ads|Interstitial-Integration-For-iOS-english]]
-  - [[Video Streaming Ads|Video-Ads-Integration-For-iOS-english]]
-  - [[Native Ads|Native-Ads-Integration-For-iOS-english]]
+### Optimization for Ad delivery
+  - [[Optimization for Ad delivery|Optimization-For-Android-english]]
 
-#### Third-party SDK of Advertising Delivery
-  - [[How to Delivery iAd Ads|Geniee-Mediation-Integration-For-iOS-iAd-english]]
-  - [[Delivery Geniee Ads via AdMob SDK|Admob-Adapter-Integration-For-iOS-english]]
-  - [[Delivery Admob Ads via Geniee SDK|Geniee-Mediation-Integration-For-iOS-AdMob-english]]
-
-#### Optimization Ads Delivery
-  - [[Optimization Ads Delivery|Optimization-For-iOS-english]]
-
-#### Support Get Starting
-  - [[Frequently Asked Questions(Q&A)|QA-For-iOS-english]]
-  - [[Output Debug logs|Debug-Log-For-iOS-english]]
-  - [[Report SystemBugs and Request for Improvement|Report-For-iOS-english]]
+### Introduction Support
+  - [[Frequently Asked Questions(Q&A)|QA-For-Android-english]]
+  - [[Debug log outputs|Debug-Log-For-Android-english]]
+  - [[Bug reports and Requests for improvement|Report-For-Android-english]]
 
 
