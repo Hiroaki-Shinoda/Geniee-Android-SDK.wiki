@@ -1,23 +1,24 @@
-## Android ネイティブ広告の実装
-ネイティブ広告では、完成した広告レイアウトを提供するのではなく、広告コンテンツ(部品)を提供することにより、オリジナルデザインで広告を配信する事ができます。タイトルや説明テキスト、アイコンなど、好きなデザインで配信する事が可能です。
-広告インプレッション、広告クリックのトラッキングは、広告SDKで処理します。
+## Native Ads Integration For Android  
+- In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.  
+- Therefore it is possible to delivery to advertisment in the original design, whatever you want to title, description text, icons etc.  
+- Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
-## 実装準備
-ネイティブ広告の実装準備は、下記スタートガイドから行ってください。  
-Geniee SDK をプロジェクトにインストールする必要があります。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
+## Preparation Integration
+Preparation Integration for Native Ads, please look at [Install Android SDK] below.  
+You must install Geniee SDK to project.  
+[Install Android SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとインタフェース
-Android ネイティブ広告配信には、下記クラスを使用します。
-- GNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
-- GNNativeAd ネイティブ広告の情報を提供するためのクラス
-- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのインタフェース
+## Class and Interface
+Android native ad delivery, use the following class.  
+- GNNativeAdRequest : Class to Request Native Ad with asynchronous
+- GNNativeAd : Class to provide information of Native Ad
+- GNNativeAdRequestListener Interface to receive loading event of Native Ad
 
-## SDK初期化
-アプリのグローバルでSDK初期化します。
+## Initialize SDK  
+Initialize SDK with the global App.
 
-1. グローバルでSDK初期化します。  
-    (例：アプリ起動時初期化をします。)
+1. Initialize SDK with the global  
+    (Ex：Initialization when Application is started.)
     ```java
     import android.app.Application;
     import jp.co.geniee.gnadsdk.common.GNAdSDK;
@@ -32,11 +33,11 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     }
     ```
 
-## ネイティブ広告の取得
+## Getting Native Ads
 
-0. SDK をプロジェクトに追加します。[スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
+0. Add SDK to your project. [Install Android SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-1. `GNNativeAd`をインポートします。
+1. Import `GNNativeAd`  
     ```java
     import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
     import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequest;
@@ -44,57 +45,57 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNNativeAdRequestListener`インタフェースを実装します。
+2. Implement `GNNativeAdRequestListener` interface  
     ```java
     public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
     }
     ```
 
-3. `GNNativeAdRequest`の変数を宣言します。
+3. Declare `GNNativeAdRequest` variable  
     ```java
     GNNativeAdRequest nativeAdRequest;
     ```
 
-4. `GNNativeAdRequest` のインスタンスを初期化します。
-  - 初期化 API  
+4. Initialize `GNNativeAdRequest` instance  
+  - Initialize API  
     ```
     public GNNativeAdRequest(Context context, String zoneids)
     ```
-  - 初期化 API の使用例  
+  - Example for using Initialize API  
     ```
     nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
     ```  
-thisパラメータは、アプリのContextを設定します。  
-`YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
+thisParameter sets Context of App.  
+`YOUR_SSP_APP_ID` sets managementID of AdZones in Geniee.  
 
-5. `GNNativeAdRequestListener`インタフェースの実装クラスを設定します。  
-ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
-`GNNativeAdRequestListener`インタフェースの実装した変数を設定します。
+5. Set Implementation class of `GNNativeAdRequestListener` interface  
+
+Native ad load event, you will be notified by the implementation class via the interface.  
+Set the implementation variables of `GNNativeAdRequestListener` interface.  
     ```java
     nativeAdRequest.setAdListener(this);
     ```
 
-6. ネイティブ広告をロードします。
+6. Load NativeAds  
     ```java
     nativeAdRequest.loadAds(this);
     ```
-thisパラメータは、アプリのContextを設定します。
+thisParameter sets Context of App.
 
-7. `GNNativeAdRequestListener`インタフェースの実装  
-`GNNativeAdRequestListener`のコールバック関数を実装し、  
-ネイティブ広告のロードイベントの結果を受け取ります。
+7. Implement `GNNativeAdRequestListener` interface  
+Implement CallBack function of `GNNativeAdRequestListener` to receive the result of native ad loading event.  
     ```java
     public abstract void onNativeAdsLoaded(GNNativeAd[] nativeAds);
     public abstract void onNativeAdsFailedToLoad();
     public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
     ```
-受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
-複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
-配列`nativeAds`の要素数：
-    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
-    - 複数個　`GNNativeAdRequest` 初期化時、APP_IDを複数指定した場合
+Received native ads `GNNativeAd` is return by an array of `nativeAds` arguments.  
+Distribution processing of multiple native advertising, done in `GNNativeAd` of` zoneID` information.  
+The number of elements in the array `nativeAds` :  
+    - one : Select one APP_ID when Initialize `GNNativeAdRequest`  
+    - Multiple : Select Multiple APP_ID when Initialize `GNNativeAdRequest`  
 
-- ListActivity の実装例：
+- Example for implement ListActivity：
     ```java
     import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
     import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequest;
@@ -131,46 +132,47 @@ thisパラメータは、アプリのContextを設定します。
     }
     ```
 
-## 複数枠の広告の同時取得
+## Get Ads in multiple AdZones at the same time  
 
-- 複数枠の広告を同時に取得するためには、複数枠の APPID を指定してインスタンスを初期化する必要があります。
-- 最大１０枠の広告を同時取得できます。
-- 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
+- In order to get the multiple AdZones of advertising at the same time,  
+  you need to initialize the instance by specifying APPID of multiple AdZones.
+- It is possible to get maximze 10 Ads at the same time.  
+- Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.  
 
     ```java
     nativeAdRequest = new GNNativeAdRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
     ```
 
-## ネイティブ広告のレンダリング
+## Rendering Native Ad
 
-受信したネイティブ広告の情報に基づいて、ネイティブ広告をレンダリングします。
-- 情報データの型は、`GNNativeAd`クラスの定義を参照します。
-- 情報データ（ String 型）の値が未設定の場合、`""`となります。
-- 情報データ（int、double型）の値が未設定の場合、`0`となります。
+You need to render Native Ad based on information of received data.  
+- Type of information data, refer definition of `GNNativeAd` class
+- If the information data (String type) is not set, it will be `""`
+- If the information data (int, double type) is not set, it will be `0`
 
-    |  情報の名前       |   型   |  情報の内容               |
+    |  Information Name       |   Type   |   Content of Information   |
     |-----------------|-------|--------------------------|
-    zoneID | String | Geniee内での枠の管理ID
-    advertiser | String | 広告主の名前
-    title | String | feed広告のタイトル
-    description | String | 広告説明
-    cta | String | call to actionの文言
-    icon_aspectRatio | double | icon画像の横縦比
-    icon_url | String | icon画像のURL
-    icon_height | int | icon画像の高さ
-    icon_width | int | icon画像の幅
-    screenshots_aspectRatio | double | screenshot画像の横縦比
-    screenshots_url | String | screenshot画像のURL
-    screenshots_height | int | screenshot画像の高さ
-    screenshots_width | int | screenshot画像の幅
-    app_appName | String | アプリの名前
-    app_appid | String | アプリのID(ios:数値、Android:パッケージ)
-    app_rating | double | アプリの評価
-    app_storeURL | String | アプリのストアのURL
-    app_targetAge | String | アプリの対象年齢
+    zoneID | String | ID for AdZone in Geniee
+    advertiser | String | Name of client
+    title | String | Title of feed advertisement
+    description | String | description of advertisment
+    cta | String | text for "call to action"
+    icon_aspectRatio | double | Aspect ratio of icon image
+    icon_url | String | URL of icon image
+    icon_height | int | heigh of icon image
+    icon_width | int | width of icon image
+    screenshots_aspectRatio | double | aspect ratio of screenshot
+    screenshots_url | String | URL of screenshot image
+    screenshots_height | int | heigh of screenshot image
+    screenshots_width | int | width of screenshot image
+    app_appName | String | Name of App
+    app_appid | String | App ID(iOS:number、Android:package)
+    app_rating | double | Evaluation of App
+    app_storeURL | String | URL of App store
+    app_targetAge | String | Target age of App
 
-- ListActivity の実装例：
-管理画面に下記ネイティブ広告の情報を設定した場合
+- Example for Implementation of ListActivity：  
+When Setting is information of native ad in dashboard below :
     - title
     - description
     - icon image URL
@@ -188,35 +190,35 @@ thisパラメータは、アプリのContextを設定します。
             //SDK: Report impression
             ((GNNativeAd)cell).onTrackingImpression();
         } else {
-            // GNNativeAd以外のセルの表示処理
+            // Cell display processing other than GNNativeAd
         }
         return convertView;
     }
     ```
 
-- ListActivity 実装例のイメージ
+- Example for Implementation of ListActivity Image
 
     ![image](images/native-ads-sample.png)
 
-## ネイティブ広告のインプレッション報告
+## Native ad impressions report
 
-- ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
-- インプレッション報告済みのネイティブ広告に対して、再度報告ができません。
-- 新しい広告表示には、ネイティブ広告を再取得する必要があります。
+- When the native ad has been rendered, and reports the ad impression.
+- For impressions previously reported native advertising, it can not be reported again.
+- In the new ad, you will need to re-acquire the native advertising.
 
     ```java
     nativeAd.onTrackingImpression();
     ```
 
-## ネイティブ広告のクリックトラッキング
+## Native ad click tracking
 
-- ネイティブ広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
+- When Native ad is clicked, to start landing page of advertising in external browser.  
 
     ```java
     nativeAd.onTrackingClick();
     ```
 
-- ListActivity の実装例：
+- Example for Implementation of ListActivity：
     ```java
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -229,23 +231,23 @@ thisパラメータは、アプリのContextを設定します。
     }
     ```
 
-## クリックのランディングページ画面遷移の制御
+## Landing page screen transition control when it is clicked
 
-広告のランディングページは、デフォルトで外部ブラウザで起動しますが、  
-`GNNativeAdRequestListener`のコールバック関数を実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
-また、関数の戻り値によって、外部ブラウザの起動を制御します。  
-`true` を返した場合、アプリ側`landingURL` をリクエストする必要があります。
-- false 外部ブラウザを起動します。
-- true 外部ブラウザを起動しません。
+Landing page of Ads, to start an external browser by default,  
+Implement CallBack function of `GNNativeAdRequestListener`,  
+With URL of landing page it is possible to start in-app browser.  
+In addition, by the return value of function, to control the start-up of an external browser.  
+If it returns `true`, you will need to request AppSide `landingURL`.  
+- false : Start the false external browser.  
+- true  : Do not start the true external browser.  
 
     ```java
     public boolean onShouldStartInternalBrowserWithClick(String landingURL)
     ```
 
-## ネイティブ広告の再取得
+## Re-acquisition of native advertising
 
-- 新しい広告表示には、ネイティブ広告を再取得する必要があります。
+- To view the new ads, you will need to re-acquire Native advertising.
 
     ```java
     nativeAdRequest.loadAds(this);
