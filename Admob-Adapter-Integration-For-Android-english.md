@@ -43,25 +43,25 @@ AdMob Adapter installation of SDK required for installation is as follows.
     Set AdMob Mediation from AdMob-ManagementScreen.  
     How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
 
-2. Make custom events in AdMob Mediation
+2. Create custom events in AdMob Mediation
 
-    AdMob管理画面より、カスタム イベントを作成します。  
-    カスタム イベントに Adapter の情報を設定します。  
-    詳細手順：[カスタム イベントの作成](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
+    You create custom events from AdMob-ManagementScreen.  
+    You set Adapter Information to custom events.  
+    How to Operate：[Create Custom Events](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
 
-    - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
-    - Class Name : `jp.co.geniee.gnadsdk.banner.GNAdMediationAdapter`
-    - Parameter : GenieeのAppID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
+    - Label     : Ad network identification name, any setting possible. Example：Geniee  
+    - Class     : `jp.co.geniee.gnadsdk.banner.GNAdMediationAdapter`
+    - Parameter : Geniee AppID,Log output flag  (comma-separated and part of ",Log output flag" is optional)
 
-3. GNAdMediationAdapterライブラリの追加
+3. Add GNAdMediationAdapter library
 
-    libAdsMediation/GNAdAdMobAdapter下の `GNAdMediationAdapter-(version_number).jar` をプロジェクトに追加します。  
-    - プロジェクトのlibs フォルダに jar ライブラリをコピーします。
-    - 追加したjarファイルを右クリックして'Add as Library'選択します。
+    Add `GNAdMediationAdapter-(version_number).jar` under libAdsMediation/GNAdAdMobAdapter to project.  
+    - Copy the jar library to project libs folder.  
+    - Right-click added jar file, and select 'Add as Library'.  
 
-## AdMob SDK バナー広告の実装例
+## Example for Implementation of AdMob SDK Banner Ads  
 
-- AdMob SDK バナー広告の実装より、メディエーションの広告を配信できます。
+- By implementing the AdMob SDK banner ads, you can deliver the mediation of advertising.  
 ```java
 import android.support.v7.app.ActionBarActivity;
 import android.os.Bundle;
