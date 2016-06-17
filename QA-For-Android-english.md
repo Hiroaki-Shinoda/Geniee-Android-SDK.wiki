@@ -1,28 +1,30 @@
-## よくある質問(Ｑ＆Ａ)
+## Frequently Asked Questions (Q&A)
 
-Q: SDKに設定する`APP_ID`は、どのようなIDですか。
+Q: What is `APP_ID` to set SDK?
 
-A: Geniee 側から発行した枠の管理用IDです。
-
----
-
-Q: SDKに設定する`GNAdSize`引数の種類の意味を教えてお願いします。
-
-A: 引数の種類について、[広告のサイズタイプの設定](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Banner-Integration-For-Android)を参照お願いします。
+A: Geniee issues the ID to manage AdZones.
 
 ---
 
-Q: 320x100サイズの広告枠が上方部にずれて掲載されています。
+Q: Please tell me meaning of the type of set to SDK `GNAdSize` argument.  
 
-A: SDK の実装ソースの`GNAdSize`パラメータに`GNAdSize.W320H100`を設定お願いします。
+A: About the kind of argument, please see ask [setting of ad size type](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Banner-Integration-For-Android).
 
 ---
 
-Q: 広告が表示されません。
+Q: 320x100 size AdZone has been published shifted to upper position.
 
-A: 以下を確認していただくようお願いします。
-  - SDKに配信用`APP_ID`を設定していますか。
-  - `APP_ID`のゾーンにアドソースが登録されていますか。
-  - 登録したアドソースの「配信状況」は、「配信中」になっていますか。
-  - Debugログ出力を設定した上で、ログには、エラーが発生していますか。
-  - 解決できない場合、媒体営業担当までお問い合わせお願いします。（media@geniee.co.jp）
+A: Please set `GNAdSize.W320H100` to `GNAdSize`Parameter of SDK implementation source.  
+
+---
+
+Q: I have a trouble, ads does not display on Screen.
+
+A: I ask you to confirm under following.  
+- Have you set delivery for `APP_ID` to SDK? 
+- Is it registered AdSource in `APP_ID` zone?  
+- Is "Delivery status" of AdSource registered "Delivery Now"?  
+- You set debug log output, and then do you check error in output logs? 
+
+If you can not resolve even it on confirmation of the above,  
+please contact our media sales representative. (media@geniee.co.jp)
