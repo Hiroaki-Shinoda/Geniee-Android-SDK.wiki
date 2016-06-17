@@ -1,19 +1,20 @@
-## Debugログ出力
+## Debug logs Output
 
-SDK 導入トラブルの解析には、Debugログ出力することで、原因を特定することができます。  
-ただし、アプリリリース時にはログを出力しないようお願いします。
+Analysis of SDK introduction trouble by outputting debug logs,  
+you can specify cause.  
+But, please do not output logs when you release application.
 
-## Debugログ出力の設定
+## Setting Debug logs output
 
-- ログ出力フラグを設定します。
+- Set logs output flag  
     ```java
     adView.setLogPriority(GNAdLogger.INFO);
     ```
 
-- ログ出力フラグの設定一覧
+- Set list of log output flag
 
-    |  ログ出力フラグ   |  出力レベル  |
+    |  logs output flag   |  Output level  |
     |---------------- |------------|
-    GNAdLogger.INFO | 全てログを出力します
-    GNAdLogger.WARN | WRANとERRORを出力します
-    GNAdLogger.NONE | ログを出力しません
+    GNAdLogger.INFO | Output All logs
+    GNAdLogger.WARN | Output "WRAN" and "ERROR"
+    GNAdLogger.NONE | Not Output logs
