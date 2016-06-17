@@ -1,17 +1,17 @@
-## 広告配信の最適化
+## Optimization of Ad Delivering
 
-広告枠の収益を最大化できるように、位置情報等を用いて最適な広告配信を実現します。
+To be able to maximize revenue from Adzones, to achieve optimal Ad delivery by using location information, etc.
 
-## 位置情報 GeoLocation の利用（オプション）
+## Use of location information GeoLocation (optional)
 
-バージョン1.4.0以降のSDKで利用可能です。
+Version 1.4.0 or later is available.
 
-1. パラメータ「geoLocationEnable」を「true」に設定します。
+1. Set Parameter "geoLocationEnable" to "true"  
     ```java
     adView.setGeoLocationEnable(true);
     ```
 
-2. マニフェストファイル AndroidManifest.xml に位置情報取得パーミッション権限を設定します。
+2. Set "Location information acquisition permission privileges" to Manifest file AndroidManifest.xml  
     - android.permission.ACCESS_COARSE_LOCATION
     - android.permission.ACCESS_FINE_LOCATION
     ```java
