@@ -1,50 +1,49 @@
-## AdMob SDK 経由 Geniee 広告の配信
+## Geniee ad delivery via AdMob SDK
 
-AdMobメディエーションAdapterを使用することで、AdMob SDK から Geniee 広告を配信することができます。
+You can deliver Geniee Ads from AdMob SDK, use AdMob-Mediation-Adapter.
 
-以下の機能を備えています。
-- AdMob広告メディエーションに Geniee 広告ネットワークの追加
-- AdMob SDK で Geniee アドサーバから配信した広告の表示
-- AdMob管理画面で Geniee App ID の設定
-- AdMobレポート画面で Geniee から配信した広告の表示回数、クリック回数の表示
+It has following these function.  
+- Add Geniee AdNetwork to AdMob Advertising mediation
+- Display delivered Ads from Geniee-AdServers in the AdMob SDK
+- Setting Geniee App ID in AdMob ManagementScreen
+- Display ClickCounts, Ads delivered from Geniee in AdMob-ReportScreen
 
-## AdMobメディエーションAdapterの仕様
+## AdMob-Mediation-Adapter specifications
 
-- バナー広告のサイズ  
+- Size Banner Ads 
   320×50  
   320x100  
   300x250  
 
-- 広告のリフレッシュ  
-  AdMobで設定したリフレッシュ秒数に従って広告がリフレッシュされます。
+- Refresh Ads
+Refresh ads according to refresh-seconds setting in AdMob.
 
-- 広告の操作方法  
-  広告をタップすることにより、広告リンク先に遷移します。
+- How to operate Ads
+Tapped Ads, move to Ad's link forward.
 
-- 広告のリンク先の起動方法  
-  デフォルトブラウザアプリで起動します。
+- Start how to Ad's link forward.
+Start from Default Browser App.
 
-## 実装準備
+## Setup to Install
 
-AdMob Adapter 導入に必要な SDK の導入は次の通りです。
+AdMob Adapter installation of SDK required for installation is as follows.
 
-1. AdMob SDK の導入  
-  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#play)
+1. Introduction AdMob SDK  
+  [AdMob SDK StartGuide](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#play)
 
-2. AdMob SDK バナー広告の実装  
-  [AdMob SDK バナー広告の実装](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#play)
+2. Implementation of AdMob SDK banner ads  
+  [Implementation of AdMob SDK banner ads](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#play)
 
-3. Geniee SDK の導入  
-  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
+3. Introduction Geniee SDK  
+  [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## AdMob SDK 経由 Geniee 広告配信の実装
+## Implementation of Geniee Ads Delivery via AdMob SDK  
+1. Setting AdMob Mediation
 
-1. AdMob メディエーションの設定
+    Set AdMob Mediation from AdMob-ManagementScreen.  
+    How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
 
-    AdMob管理画面より、AdMob メディエーションを設定します。  
-    詳細手順：[AdMob メディエーションの設定](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
-
-2. ADMOB メディエーションにカスタム イベントの作成
+2. Make custom events in AdMob Mediation
 
     AdMob管理画面より、カスタム イベントを作成します。  
     カスタム イベントに Adapter の情報を設定します。  
