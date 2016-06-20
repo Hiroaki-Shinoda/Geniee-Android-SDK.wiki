@@ -1,8 +1,8 @@
-## Optimization of Ad Delivering
+## Optimization of Ad Delivery
 
 To be able to maximize revenue from Adzones, to achieve optimal Ad delivery by using location information, etc.
 
-## Use of location information GeoLocation (optional)
+## Use "GeoLocation" Location Information(OPTION)
 
 Version 1.4.0 or later is available.
 
