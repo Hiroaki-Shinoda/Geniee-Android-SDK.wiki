@@ -1,15 +1,15 @@
 # Get AppID
 
-Explain how to get AppID for SDK distribution on ManagementScreen in this Guide.
+This Guide explains how to get AppID for SDK distribution on Management Screen.
 
-## Prerequisite
+## Pre-requisite
 
-It becomes procedure based on the assumption that it is registered AdsZone application have.
+It becomes procedure based on the assumption that it is registered AdsZone application has.
 
 - Media Registered
-- Zone  Registered
+- Zone Registered
 
-If it is not registered,please register AdsZone according to the "Manual for Media Company".
+If it is not registered, please register AdsZone according to the "Manual for Media Company".
 
 ## Operation to Get AppID
 
@@ -29,10 +29,10 @@ Click URL link of "WebSiteNames or AppNames" in MediaList from Inventory.
 
 ## Set up Ads-TagWindows
 
-Click "About AdsTag" bottan in ZoneList.
+Click "About AdsTag" button in ZoneList.
 
 ![image](images/admin-zonelist.png)
 
-Appear "Your App ID" in popup window is AppID for SDK distribution.
+"Your App ID" appeared on the popup window is AppID for SDK.
 
 ![image](images/admin-appid.png)
