@@ -3,8 +3,7 @@
 Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll,   such as the level reading of the game, will be displayed at the time of screen switching apps.
 
 ## Ready for Implementation
-Implementation preparation of interstitial ads, from the following Start Guide,  
-you will need to install the Geniee SDK to the project.  
+To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
 ## Class and Interface  
@@ -96,7 +95,7 @@ public class GNAdSampleInterstitial extends ActionBarActivity implements GNInter
 
 ## Size of Interstitial Ads
 
-It enable to use AdSize of 300x250.
+It enables to use AdSize of 300x250.
 
 
 ## Interstitial ads load
