@@ -1,4 +1,4 @@
-## Debug logs Output
+## Debug Logs Output
 
 If you find a trouble on the SDK introduction, you can find the specific cause by outputting debut logs. 
 Please do not output logs when you release application.
