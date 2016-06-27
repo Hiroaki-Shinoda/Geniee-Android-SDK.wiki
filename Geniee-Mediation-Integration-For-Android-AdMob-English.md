@@ -44,9 +44,9 @@ AdMob Adapter For Geniee Mediation introduction of SDK required for the introduc
 ## Specifying devices to receive the test ads (optional)
 
 You can specify devices to receive test ads.  
-So that the waste impressions does not occur, this property is used only development stage.  
+To prevent the waste impressions, this property is used only development stage.  
 To verify that the SDK has been incorporated into the appropriate,  
-add devices to be tested, and then click test ads that are displayed.  
+add devices to be tested then click test ads that are displayed.  
 
 1. In logcat log, and then output identifier of devices in following manner.  
 2. Set outputted DEVICE_IDENTIFIER to "AdmobTestDevice" Key value of GNAdView.requestExtra.  
