@@ -1,11 +1,10 @@
 ## Implementation Android BannerAds
 
 Banner ads are placed at bottom or top of application screen.  
-Than size setting of AdsZone, it can be deployed as an icon-based advertising or in-line advertising.
+Size setting of AdsZone, it can be deployed as an icon-based advertising or in-line advertising.
 
 ## Ready to implement  
-It is necessary to install Geniee SDK to project, for ready to implement.  
-Please check this following "StartGuide".
+To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 
 [StartGuide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
@@ -29,7 +28,7 @@ Use to deliver Android Banner ads following class.
     GNAdView adView;
     ```
 
-3. Initializes an instance of `GRIdView`  
+3. Initialize an instance of `GRIdView`  
     - Initialization API  
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
@@ -54,14 +53,14 @@ YOUR_SSP_APP_ID sets management ID ad-zone in Geniee.
     layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
     ```
 
-5. At the time of display the activity screen, to load the ad, and then displayed.  
+5. At the time of display the activity screen, to load the ad and then displayed.  
     ```java
     adView.startAdLoop();
     ```
 When startAdLoop() called, and then GNAdView start to load ads.  
 And it automatically starts the rotation display of advertising.
 
-6. When Activity screen is hidden, it stop the rotation display of advertising.  
+6. When Activity screen is hidden, it stops the rotation display of advertising.  
     ```java
     adView.stopAdLoop();
     ```
@@ -128,7 +127,7 @@ public class GNAdSampleBanner extends ActionBarActivity {
 
 ## Setting the size type of advertisement
 
-You can be deployed as icon-based advertising or in-line advertising by the size type setting of ad inventory.  
+You can deploy as icon-based advertising or in-line advertising by the size type setting of ad inventory.  
 - Banner-based advertising : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
 - Icon-based advertising : GNAdSize.W57H57、GNAdSize.W76H76
 
@@ -144,7 +143,7 @@ You can be deployed as icon-based advertising or in-line advertising by the size
 
 From the management screen, you can set the display interval of banner rotation advertisement.  
 If you set, it automatically sees the change in ads interval specified number of seconds (30 to 120).  
-If you want to stop the refresh, it is possible with either the following methods.  
+If you want to stop the refresh, it is possible with either the following methods; 
  - From management screen, and disable the "Enable banner rotation".  
  - Call the `stopAdLoop` function.
 
@@ -238,9 +237,9 @@ You can centering, and change the advertising display area in devices.
 
 
 # Implementation to get multiple AdZones at the same time  
-You implement in the following way, how to get more advertising at the same time.
+Instruction on how to get more advertising at the same time as follows; 
 
-- In the same time you get multiple AdZones, and initializes instance by specifying the APPID of multiple AdZones.  
+- In the same time you get multiple AdZones and initialize instance by specifying the APPID of multiple AdZones.  
 - You can simultaneously get 10 AdZones.  
 - Separate each APPID by a comma, please do not put a space between the APPID.  
 
@@ -300,7 +299,7 @@ You set a instance variable `GNAdViewRequestListener` interface was implemented.
 
 7. Implement `GNAdViewRequestListener` interface  
 Implement Callback function of `GNAdViewRequestListener`,  
-and it receieve results Ads load event.  
+and it receive results Ads load event.  
     ```java
     public abstract void onGNAdViewsLoaded(GNAdView[] adViews);
     public abstract void onGNAdViewsFailedToLoad();
@@ -353,7 +352,7 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 
 ### Rendering Ads  
 
-Rendering of got multiple ads  
+Rendering to get multiple ads  
 - Do rendering ads after you specify ad size.
 
     ```java
