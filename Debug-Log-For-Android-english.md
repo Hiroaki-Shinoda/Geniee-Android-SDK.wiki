@@ -1,8 +1,8 @@
 ## Debug logs Output
 
-Analysis of SDK introduction trouble by outputting debug logs,  
-you can specify cause.  
-But, please do not output logs when you release application.
+If you find a trouble on the SDK introduction, you can find the specific cause by outputting debut logs. 
+Please do not output logs when you release application.
+
 
 ## Setting Debug logs output
 
