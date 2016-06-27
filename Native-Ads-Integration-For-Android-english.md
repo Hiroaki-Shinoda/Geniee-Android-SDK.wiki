@@ -1,6 +1,5 @@
 ## Native Ads Integration For Android  
-- In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.  
-- Therefore it is possible to delivery to advertisment in the original design, whatever you want to title, description text, icons etc.  
+- In the native advertising, SDK is providing advertising content ( parts ) rather than providing a complete ad layout. Therefore please deliver the advertisement in the original design, title, description text, icons etc.  
 - Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
 ## Preparation Integration
@@ -80,7 +79,7 @@ Set the implementation variables of `GNNativeAdRequestListener` interface.
     ```java
     nativeAdRequest.loadAds(this);
     ```
-thisParameter sets Context of App.
+this parameter sets Context of App.
 
 7. Implement `GNNativeAdRequestListener` interface  
 Implement CallBack function of `GNNativeAdRequestListener` to receive the result of native ad loading event.  
@@ -136,7 +135,7 @@ The number of elements in the array `nativeAds` :
 
 - In order to get the multiple AdZones of advertising at the same time,  
   you need to initialize the instance by specifying APPID of multiple AdZones.
-- It is possible to get maximze 10 Ads at the same time.  
+- It is possible to get maximum 10 Ads at the same time.  
 - Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.  
 
     ```java
@@ -202,7 +201,7 @@ When Setting is information of native ad in dashboard below :
 
 ## Native ad impressions report
 
-- When the native ad has been rendered, and reports the ad impression.
+- When the native ad has been rendered you can extract the report the ad impression.
 - For impressions previously reported native advertising, it can not be reported again.
 - In the new ad, you will need to re-acquire the native advertising.
 
@@ -212,7 +211,7 @@ When Setting is information of native ad in dashboard below :
 
 ## Native ad click tracking
 
-- When Native ad is clicked, to start landing page of advertising in external browser.  
+- When Native ad is clicked, it will start to show the landing page of advertising in external browser.  
 
     ```java
     nativeAd.onTrackingClick();
