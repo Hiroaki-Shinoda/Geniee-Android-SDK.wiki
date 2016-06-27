@@ -1,6 +1,6 @@
 ## Optimization of Ad Delivery
 
-To be able to maximize revenue from Adzones, to achieve optimal Ad delivery by using location information, etc.
+To be able to maximize revenue from Adzones and to achieve optimal Ad delivery by using location information, etc.
 
 ## Use "GeoLocation" Location Information(OPTION)
 
