@@ -1,4 +1,4 @@
-## Implementation Android BannerAds
+## Implementation Android Banner Ads
 
 Banner ads are placed at bottom or top of application screen.  
 Size setting of AdsZone, it can be deployed as an icon-based advertising or in-line advertising.
