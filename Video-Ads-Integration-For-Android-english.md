@@ -124,7 +124,7 @@ When you are ready to display video ads, you must see if you are ready before di
     - Parameter`this`：Current screen of Activity variable
 
 ## Update Video Ads  
-Display of new video ad, you will need to display to re-load ads.
+Display of new video ad and you will need to display to re-load ads.
 
 ## Set Alternative Interstitial Ads
 
