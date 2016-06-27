@@ -1,6 +1,6 @@
-# StartGuide
+# Start Guide
 
-This guide is explained that the way to install Geniee Ads SDK to Android application.
+This guide explains how to install Geniee Ads SDK to Android application.
 
 How to install:
 
@@ -93,7 +93,7 @@ Code needed information to Manifest file AndroidManifest.xml.
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 	```
 
-6. Code SDK use to get location information permission. (option)
+6. Code SDK use to get location information permission. (optional)
     - It is no problem coding either "ACCESS_COARSE_LOCATION" and "ACCESS_FINE_LOCATION"  
     - If you don't use location information, no need to coding.  
     ```java
