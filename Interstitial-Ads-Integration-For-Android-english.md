@@ -1,8 +1,8 @@
 # Implementation of Interstitial Ads
 
-Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll,   such as the level reading of the game, will be displayed at the time of screen switching apps.
+Interstitial ads, full-screen advertising, rich media HTML5, start-up the application, pre-roll video, level reading of the game will be displayed at the time of screen switching apps.
 
-## Ready for Implementation
+# Preparation
 To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
@@ -12,7 +12,7 @@ Android interstitial ad delivery use the following class.
 - GNInterstitialListener   Ad load event processing interface  
 - GNInterstitialDialogListener   Ad click event processing interface  
 
-## Initialize Interstitial Ads
+## Set up Interstitial Ads
 
 1. Import `GNInterstitial`
     ```java
