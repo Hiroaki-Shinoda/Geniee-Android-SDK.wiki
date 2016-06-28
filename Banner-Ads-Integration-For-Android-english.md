@@ -1,9 +1,9 @@
 ## Implementation Android Banner Ads
 
 Banner ads are placed at bottom or top of application screen.  
-Size setting of AdsZone, it can be deployed as an icon-based advertising or in-line advertising.
+You can use as an icon-based advertising or in-line advertising depending on the ad size setting.
 
-## Ready to implement  
+## Preparation 
 To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 
 [StartGuide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
@@ -28,12 +28,12 @@ Use to deliver Android Banner ads following class.
     GNAdView adView;
     ```
 
-3. Initialize an instance of `GRIdView`  
-    - Initialization API  
+3. Initialise an instance of `GRIdView`  
+    - Initialise API  
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
-    - Example for initialization API  
+    - Example for initialise API  
     ```java
     adView = new GNAdView(
             this,
@@ -57,7 +57,7 @@ YOUR_SSP_APP_ID sets management ID ad-zone in Geniee.
     ```java
     adView.startAdLoop();
     ```
-When startAdLoop() called, and then GNAdView start to load ads.  
+When startAdLoop() is called then GNAdView start to load ads.  
 And it automatically starts the rotation display of advertising.
 
 6. When Activity screen is hidden, it stops the rotation display of advertising.  
@@ -85,7 +85,7 @@ public class GNAdSampleBanner extends ActionBarActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gnad_sample_banner);
 
-        // Initializes a GNAdView
+        // Initialise a GNAdView
         adView = new GNAdView(
                 this,
                 GNAdSize.W320H50,
@@ -125,9 +125,9 @@ public class GNAdSampleBanner extends ActionBarActivity {
 }
     ```
 
-## Setting the size type of advertisement
+## Setting of ad size type
 
-You can deploy as icon-based advertising or in-line advertising by the size type setting of ad inventory.  
+You can deploy as icon-based advertising or in-line advertising based on the size type setting of ad inventory.  
 - Banner-based advertising : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
 - Icon-based advertising : GNAdSize.W57H57、GNAdSize.W76H76
 
@@ -141,10 +141,10 @@ You can deploy as icon-based advertising or in-line advertising by the size type
 
 ## Banner Ads Rotation (Refresh)
 
-From the management screen, you can set the display interval of banner rotation advertisement.  
-If you set, it automatically sees the change in ads interval specified number of seconds (30 to 120).  
-If you want to stop the refresh, it is possible with either the following methods; 
- - From management screen, and disable the "Enable banner rotation".  
+From the management screen, you can set the interval of banner rotation advertisement.  
+If you set it, it automatically show the interval specified number of seconds (30 to 120).  
+If you want to stop the refresh ; 
+ - From management screen and disable the "Enable banner rotation".  
  - Call the `stopAdLoop` function.
 
     ```java
