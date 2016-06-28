@@ -208,7 +208,7 @@ public interface GNAdEventListener {
 ・Landing page ad is started an external browser by default setting.  
 ・Implement Callback function of `GNAdEventListener`,  
   it is possible to start in App within browser by using URL of landing page.  
-・In addition, it control the start-up of an external browser by return value of the function.  
+・it control the start-up of an external browser by return value of the function.  
 ・If it returns true, you need to request the application side landingURL.  
   - false Start-up an external browser  
   - true  Not start-up an external browser
@@ -222,7 +222,7 @@ public interface GNAdEventListener {
 
 ### Change and the centering of advertising display area
 
-You can centering, and change the advertising display area in devices.  
+You can centering and change the advertising display area in devices.  
 - Example：Set Ad of 320x50 in center. (layout/activity_gnad_sample_banner.xml)
 
     ```java
@@ -360,8 +360,8 @@ Rendering to get multiple ads
     adView.showBannerWithSize(width, height);
     adView.startAdLoop();
     ```
-- Width :Ad's width, advertising of width that you specified when frame registered in the management screen  
-- Height advertising of height, height of the ad that you specified when frame registered in the management screen  
+- Width :Ad's width that you specified when frame registered in the management screen  
+- Height advertising of height that you specified when frame registered in the management screen  
 
 Done by specifying the advertising display area.  
 - Example: centering in the area of 300x100 ads. (layout/ad_item.xml)
@@ -421,26 +421,20 @@ Rendering implementation
 ### Ad impressions Report
 
 Impression of generation timing  
-- The advertising of rendering both, will be reported automatically impression is generated.  
-- For impressions already been reported of advertising, it can not be reported again.  
+- The advertising of rendering both will be reported automatically impression is generated.  
+- For impressions already been reported of advertising, can not be reported again.  
 - New advertising display, re-acquire the advertisement (or refresh) is required.  
 
 ### Ad click tracking
 
-- When Ad is clicked, to start the landing page of advertising in an external browser.  
+- When Ad is clicked,it leads to landing page of advertising in an external browser.  
 - Automatically counts number of times the ad click.  
 
-### Control of the landing page screen transition
-
-Landing page of ad will start by default in external browser.  
-When you implement a callback function of `GNAdViewRequestListener`,  
-it is possible to start in App within the browser using URL of landing page.  
-Also by the return value of the function, to control the start-up of an external browser.  
-Landing page of the ad, to start an external browser by default.  
+### Control of the landing page screen transition 
 
 Callback function implementation of `GNAdViewRequestListener`,  
 With the URL of the landing page it is possible to start in-app browser.  
-In addition, by the return value of the function, to control the start-up of an external browser.  
+In addition, by the return value of the function you can control the start-up of an external browser.  
 If it returns true, you need to request application side landingURL.  
 - Start the false external browser.  
 - Do not start the true external browser.  
@@ -454,7 +448,7 @@ If it returns true, you need to request application side landingURL.
 
 ### To re-acquire multiple ads at the same time
 
-- New ad to be displayed, you will need to re-acquire ad.
+- You will need to re-acquire ad, to display new ad
 
     ```java
     multiAdViewRequest.loadAds(this);
