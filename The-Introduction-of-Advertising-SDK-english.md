@@ -19,7 +19,7 @@ Download Geniee Android SDK from following URL
 1. Unzip Geniee Android SDK
 
 2. Add Ads-SDK to project  
-  - If it does not exit in libs folder, you have to create as needed.  
+  - If it does not exit in libs folder, you have to create it 
   - Copy GenieeAdsSDK / jar flies to libs folder.  
     - `GNAdSDK-<version_number>.jar`  
   - Right-Click on jar file moved to libs folder, and select 'Add as Library'.  
@@ -27,7 +27,7 @@ Download Geniee Android SDK from following URL
   - Check to add 'Project Structure' in 'Dependencies'.  
 
 3. Add Google Play Services SDK to project  
-  - If Google Play Services SDK is already installed, it is no need to add.  
+  - If Google Play Services SDK is already installed, No need to add.  
 
   - How to add1 (Recommended)  
     - Google Developers Official WebSite [Setting Up Google Play Services](https://developers.google.com/android/guides/setup)  
@@ -52,7 +52,7 @@ Download Geniee Android SDK from following URL
 ![image](images/build-path.png)
 
 ## Coding Manifest file  
-Code needed information to Manifest file AndroidManifest.xml.  
+Code information is needed to show file AndroidManifest.xml.  
 
 1. Coding SDK use information of activity  
     - Code in Manifest file's `<application>`.  
