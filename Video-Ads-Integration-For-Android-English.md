@@ -1,10 +1,8 @@
 ## Implementation of Video Ads
 
-Video ads are as well as interstitial ads, full-screen advertising,  
-start-up of the application, video of pre-roll, such as level reading of the game,  
-will be displayed at the time of screen switching apps.  
+Video ads and interstitial ads, full-screen advertising, start-up the apps, pre-roll video, level reading of the game will be displayed at the time of screen switching apps. 
 
-## Ready for Implementation  
+## Preparation 
 Implementation preparation of video ads following Start guide,  
 it is necessary to install a Geniee SDK to the project.  
 [Start Guide](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
@@ -14,7 +12,7 @@ Android video ad delivery use this following class.
 - GNAdVideo   Asynchronous retrieve the video ads, the class for display  
 - GNAdVideoListener   Interstitial cycle event processing protocol  
 
-## Initialization of video ads
+## Set Up video ads
 
 1. Import `GNAdVideo`
     ```java
@@ -124,12 +122,12 @@ When you are ready to display video ads, you must see if you are ready before di
     - Parameter`this`：Current screen of Activity variable
 
 ## Update Video Ads  
-Display of new video ad and you will need to display to re-load ads.
+Update video ads, you will need to display to re-load ads.
 
 ## Set Alternative Interstitial Ads
 
-- Video ad when there is no stock or acquisition failure, you can display alternative interstitial ads.  
-- Setting of alternative interstitial ads, set management ID of interstitial AdZone.  
+- When there is no stock or acquisition failure of video ads, you can display alternative interstitial ads.  
+- Setting of alternative interstitial ads and set management ID of interstitial AdZone.  
 
     ```java
     videoAd.setAlternativeInterstitialAppID(YOUR_SSP_APP_ID_FOR_INTERSTITIAL);
