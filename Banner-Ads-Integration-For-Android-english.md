@@ -125,7 +125,7 @@ public class GNAdSampleBanner extends ActionBarActivity {
 }
     ```
 
-## Setting of ad size type
+## Setting ad size type
 
 You can deploy as icon-based advertising or in-line advertising based on the size type setting of ad inventory.  
 - Banner-based advertising : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
@@ -237,7 +237,7 @@ You can centering and change the advertising display area in devices.
 
 
 # Implementation to get multiple AdZones at the same time  
-Instruction on how to get more advertising at the same time as follows; 
+Instruction on how to get more advertising at the same time; 
 
 - In the same time you get multiple AdZones and initialize instance by specifying the APPID of multiple AdZones.  
 - You can simultaneously get 10 AdZones.  
@@ -250,13 +250,13 @@ Instruction on how to get more advertising at the same time as follows;
 please uncheck "whether to use banner rotation" of each AdZones in management screen.  
 
 ### Classes and interfaces  
-To at the same time get ads to be delivered to Android multiple AdZones, use the following class.
 
+Ad simultaneous acquisition Android multiple AdZones, use the following class. 
 - GNAdViewRequest   Class to get multiple AdsZones of ads in asynchronous  
 - GNAdView   Advertising class that displays  
 - GNAdViewRequestListener   Use interface to receive results of advertising load
 
-### Get ads multiple AdsZones have
+### Get Multiple AdZones of Ads
 
 1. Import `GNAdViewRequest` and `GNAdView`  
     ```java
@@ -284,7 +284,7 @@ To at the same time get ads to be delivered to Android multiple AdZones, use the
     thisParameter sets the Context of App.
 
 5. Set `GNAdViewRequestListener` listener  
-The results of multiple ads load event, you will be notified via listener.  
+The results of multiple ads load event, will be notified via listener.  
 You set a instance variable `GNAdViewRequestListener` interface was implemented.  
 
     ```java
@@ -298,8 +298,7 @@ You set a instance variable `GNAdViewRequestListener` interface was implemented.
     thisParameter sets Context of App.
 
 7. Implement `GNAdViewRequestListener` interface  
-Implement Callback function of `GNAdViewRequestListener`,  
-and it receive results Ads load event.  
+Implement Callback function of `GNAdViewRequestListener` to receive results Ads load event.  
     ```java
     public abstract void onGNAdViewsLoaded(GNAdView[] adViews);
     public abstract void onGNAdViewsFailedToLoad();
@@ -353,7 +352,7 @@ public class MultipleBannerSampleActivity extends ListActivity implements GNAdVi
 ### Rendering Ads  
 
 Rendering to get multiple ads  
-- Do rendering ads after you specify ad size.
+- In order to Ad Rendering, you must specify display area size and ad size.
 
     ```java
     adLayout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
@@ -421,8 +420,8 @@ Rendering implementation
 ### Ad impressions Report
 
 Impression of generation timing  
-- The advertising of rendering both will be reported automatically impression is generated.  
-- For impressions already been reported of advertising, can not be reported again.  
+- The advertising of rendering both will be reported automatically when impression is generated.  
+- For impressions that has already been reported of advertising, can not be reported again.  
 - New advertising display, re-acquire the advertisement (or refresh) is required.  
 
 ### Ad click tracking
