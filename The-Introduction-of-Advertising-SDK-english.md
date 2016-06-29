@@ -78,22 +78,22 @@ Code information is needed to show file AndroidManifest.xml.
 	android:value="@integer/google_play_services_version"/>
 	```
 
-3. Code SDK use internet permissions  
+3. Coding SDK use internet permissions  
     ```java
     <uses-permission android:name="android.permission.INTERNET"/>
 	```
 
-4. Code SDK use Network Connection Status permissions.  
+4. Coding SDK use Network Connection Status permissions.  
     ```java
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 	```
 
-5. Code SDK use Google Play Services SDK permissions.  
+5. Coding SDK use Google Play Services SDK permissions.  
     ```java
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 	```
 
-6. Code SDK use to get location information permission. (optional)
+6. Coding SDK use to get location information permission. (optional)
     - It is no problem coding either "ACCESS_COARSE_LOCATION" and "ACCESS_FINE_LOCATION"  
     - If you don't use location information, no need to coding.  
     ```java
