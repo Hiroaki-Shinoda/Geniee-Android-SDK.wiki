@@ -47,21 +47,21 @@ thisParameter sets Context of App.
 YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 
 5. Set the implementation class of `GNInterstitialListener` interface  
-Interstitial ads load event, you will be notified via the interface implementation class.  
+For interstitial ads load event, you will be notified via the interface implementation class.  
 Set `GNInterstitialListener` interface implementation variables.  
     ```java
     interstitial.setListener(this);
     ```
 
 6. Set the implementation class of `GNInterstitialDialogListener` interface  
-Interstitial ads load event, you will be notified via the interface implementation class.  
+For Interstitial ads load event, you will be notified via the interface implementation class.  
 Set `GNInterstitialDialogListener` interface implementation variables. 
     ```java
     interstitial.setDialoglistener(this);
     ```
 
 7. Set default HTML screen. (Optional)  
-If you can not connect to the Internet, to display default HTML screen that you set.
+If you can not connect to the Internet please implement : 
     ```java
     String strHtml = "<html>...Your_Default_Html_Content...</html>";
     interstitial.setDefaultHtml(strHtml);
@@ -95,14 +95,14 @@ public class GNAdSampleInterstitial extends ActionBarActivity implements GNInter
 
 ## Size of Interstitial Ads
 
-It enables to use AdSize of 300x250.
+AdSize of 300x250.
 
 
 ## Interstitial ads load
 
 Load interstitial ad display tags from Ad server.  
 `GNInterstitial` is preloaded before display,  
-it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
+it is recommended that you set the appropriate time to prepare for completion ad.   
 - If it success to load, it will be notified by GNInterstitialListener`onReceiveSetting()` CallBack function of delegate.  
 - If it fail to load, it will be notified by GNInterstitialListener`onFailedToReceiveSetting()` CallBack function of delegate.  
 
@@ -119,14 +119,14 @@ it is recommended that you use at the appropriate time to prepare for the ad has
 
 ## Display Interstitial Ads
 
-When you are ready to display interstitial ads, you must check whether the ready before displaying.  
-- In the following example, to display the interstitial at the time of screen transition.  
+Please check the display interstitial ads before delivering  
+- Example interstitial display at the time of screen transition.  
     - API display  
     ```java
     public boolean isReady()
     public boolean show(Activity activity)
     ```
-    - Example for using API display  
+    - Example API display  
     ```java
     if(interstitial.isReady()) {
         interstitial.show(this);
@@ -137,7 +137,7 @@ When you are ready to display interstitial ads, you must check whether the ready
 
 ## Update of interstitial ads
 
-Display of new interstitial ad, you will need to display to load ad again.
+To update the interstitial ads, you will need to display to load ad again.
 
 ## GNInterstitialListener interface
 
@@ -156,7 +156,7 @@ Display of new interstitial ad, you will need to display to load ad again.
 
 ## GNInterstitialDialogListener interface
 
-- Implement CallBack function of `GNInterstitialDialogListener`, you will receive ad click event.
+- You will receive the ad click after implementing CallBack function of `GNInterstitialDialogListener` .
 
     ```java
     public static abstract interface GNInterstitialDialogListener
