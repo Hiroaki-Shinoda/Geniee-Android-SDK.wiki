@@ -12,7 +12,7 @@ Android interstitial ad delivery use the following class.
 - GNInterstitialListener   Ad load event processing interface  
 - GNInterstitialDialogListener   Ad click event processing interface  
 
-## Set up Interstitial Ads
+## Set Up Interstitial Ads
 
 1. Import `GNInterstitial`
     ```java
