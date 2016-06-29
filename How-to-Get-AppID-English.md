@@ -4,7 +4,7 @@ This Guide explains how to get AppID for SDK distribution on Management Screen.
 
 ## Pre-Requisite
 
-Media and Zone has be registered on SSP dashboard. 
+Media and Zone has to be registered on the SSP dashboard
 
 - Media Registered
 - Zone Registered
