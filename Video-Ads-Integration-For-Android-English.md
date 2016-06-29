@@ -104,7 +104,7 @@ GNAdVideo is preloaded before display, it is recommended that you use at the app
 
 ## Display Video Ads
 
-When you are ready to display video ads, you must see if you are ready before displaying.  
+Please check the Video Ads is ready before delivery
 - In the following example, to display video ads at the time of the screen transition.  
   - Display API
   
