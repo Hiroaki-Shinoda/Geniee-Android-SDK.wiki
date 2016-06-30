@@ -1,6 +1,6 @@
 # Implementation of Interstitial Ads
 
-Interstitial ads, full-screen advertising, rich media HTML5, start-up the application, pre-roll video, level reading of the game will be displayed at the time of screen switching apps.
+Interstitial ads are full-screen advertising that cover the interface of the host app. The ads are typically displayed at natural transition points in the flow of an app, such as start-up the application, or between activities or during the pause between levels in a game.
 
 # Preparation
 To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
