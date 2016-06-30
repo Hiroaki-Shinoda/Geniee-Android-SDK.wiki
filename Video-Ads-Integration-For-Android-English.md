@@ -1,6 +1,6 @@
 ## Implementation of Video Ads
 
-Video ads and interstitial ads, full-screen advertising, start-up the apps, pre-roll video, level reading of the game will be displayed at the time of screen switching apps. 
+VIDEO ads are displayed displayed at natural transition points in the flow of an app like interstitial ads, such as start-up the application, or between activities or during the pause between levels in a game.
 
 ## Preparation 
 Implementation preparation of video ads following Start guide,  
