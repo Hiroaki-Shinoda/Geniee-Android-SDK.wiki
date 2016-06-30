@@ -1,6 +1,6 @@
 ## Native Ads Integration For Android
 
-Native Ads are a component-based ad format that allow publisher to display the customized ads on the application, how ad asstes like headlines and call to action button. By choosing colors, image size and fonts etc for your application, you are able to display natural, well matched advertisement that can give better user experience. Ad impressions, ad clicks tracking, processing Advertising SDK.
+Native Ads are a component-based ad format that allow publisher to display the customized ads on the application, how layouts headlines and call to action button. By choosing colors, image size and fonts etc for your application, you are able to display natural, well matched advertisement that can give better user experience. Ad impressions, ad clicks tracking, processing Advertising SDK.
 
 
 ## Preparation
